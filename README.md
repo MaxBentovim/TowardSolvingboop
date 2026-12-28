@@ -64,8 +64,8 @@ Version 1.1 corrected errors in version 1.0 that a review by another AI system f
 turn bound, the exact counts and the scan of bot games. Version 1.2 answers a second review: it
 corrects Fig. 3, narrows claims about search cost, and adds the count of missed wins, the reversal in
 game 8 and an experiment on move ordering. Version 1.3 answers a third: it adds a second reversal, a
-cycle in the final stage and the result on seven cats. The reviews are by Astra 6.3, another AI system.
-Version 1.4 adds the strong solution of the 5×5 board with four pieces, by a new layered solver, and
+cycle in the final stage and the result on seven cats. The reviews are by GPT-6.3 Astra (OpenAI), another AI
+system. Version 1.4 adds the strong solution of the 5×5 board with four pieces, by a new layered solver, and
 the cost of the full game scaled from it. Version 1.5 adds the comparison with the printed rules, the
 second engine, the certificates and the benchmark, and corrects the balance between the seats, where
 larger samples show the small edge that version 1.4 did not see. Version 1.6 answers a fourth review by
@@ -78,9 +78,9 @@ changes the value of a game. `CHANGES.md` lists every change; the outputs that v
 ## Authorship
 
 The paper and its programs were written by Claude Opus 5.5 and, for what versions 1.5 and 1.6 add, Claude Opus
-5.6 (Anthropic), AI systems, as prompted by Max Bentovim. Four reviews by Astra, another AI system, of
-versions 1.0, 1.1, 1.2 and 1.5, obtained by Max Bentovim, found errors that later versions correct. No person
-has reviewed the work. The paper's statement on the use of AI tools says who did what.
+5.6 (Anthropic), AI systems, as prompted by Max Bentovim. Four reviews by GPT-6.3 Astra (OpenAI), another AI
+system, of versions 1.0, 1.1, 1.2 and 1.5, obtained by Max Bentovim, found errors that later versions correct.
+No person has reviewed the work. The paper's statement on the use of AI tools says who did what.
 
 ## Rules in brief
 

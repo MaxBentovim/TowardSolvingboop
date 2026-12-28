@@ -1,10 +1,11 @@
 # Version 1.6
 
-A fourth review, of version 1.5, by Astra, another AI system (obtained by Max Bentovim), began blind: it wrote
-its own programs from the published rules, answered 576 sealed questions under both readings of the rules, all
-1,152 answers right, and only then opened the paper and this repository. It confirmed every game value, count,
-certificate, strategy and benchmark value, and found the faults below. Each was reproduced with this
-repository's own programs before it was corrected. None changes the value of a game.
+A fourth review, of version 1.5, by GPT-6.3 Astra (OpenAI), another AI system (obtained by Max Bentovim),
+began blind: it wrote its own programs from the published rules, answered 576 sealed questions under both
+readings of the rules, all 1,152 answers right, and only then opened the paper and this repository. It
+confirmed every game value, count, certificate, strategy and benchmark value, and found the faults below.
+Each was reproduced with this repository's own programs before it was corrected. None changes the value of a
+game.
 
 ## Corrections to programs
 
@@ -56,6 +57,7 @@ repository's own programs before it was corrected. None changes the value of a g
 * **Claims narrowed.** That no solution was published before is now the result of a stated search; the program
   AlphaBoop is named; the ranking of Richoux's program and the preprint on Othello are dated; Sect. 8 gives a
   fuller list of what rests on one implementation, and what the check of the tables takes for granted.
+* **Names.** The reviewing system is named in full, GPT-6.3 Astra, with its maker, OpenAI.
 * **Wording.** The second player's win after a wrong opening takes 61 more plies, 62 from the empty board. The
   abstract leads with the result on the 5×5 board and leaves out running times.
 

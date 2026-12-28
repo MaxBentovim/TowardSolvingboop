@@ -1,0 +1,34 @@
+# programs built by reproduce.sh
+/boop
+/wsolve
+/wsolve2
+/wsolve2_rand
+/dfpn2
+/ladder
+/retreat
+/selfplay
+/ssample
+/kclass
+/notriple
+/firstmoves
+/line
+/wsolve_tb
+/kclass_tb
+/replay
+/sevencats
+/retro
+/results-new/
+/results-new-checks/
+/benchmark-work/
+__pycache__/
+*.pyc
+
+# LaTeX build files in paper/ (the PDF to read is paper/Toward-Solving-boop.pdf)
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/boop.pdf
+
+# macOS folder files
+.DS_Store

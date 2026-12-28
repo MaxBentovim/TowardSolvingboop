@@ -17,13 +17,13 @@ abstract: >-
   games end, at least twice turning a win into a loss. In the final stage, a player with seven cats on
   the board wins at once, which settles 72% of it. Scaled from the 5x5 solution, a strong solution of
   the real game would need some 10^20 successor lookups. Versions 1.1 to 1.3 and 1.6 correct errors that
-  four reviews by Astra, another AI system, found; version 1.4 adds the 5x5 four-piece solution;
-  version 1.5 adds the printed rules, a second engine, certificates that a short program checks, and a
-  benchmark of 6,800 positions.
+  four reviews by GPT-6.3 Astra (OpenAI), another AI system, found; version 1.4 adds the 5x5 four-piece
+  solution; version 1.5 adds the printed rules, a second engine, certificates that a short program checks,
+  and a benchmark of 6,800 positions.
 authors:
   - name: "Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim"
 version: 1.6.0
-date-released: 2026-12-25
+date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/MaxBentovim/TowardSolvingBoop"
 url: "https://github.com/MaxBentovim/TowardSolvingBoop"
