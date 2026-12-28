@@ -2,6 +2,8 @@
 
 **Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729874.svg)](https://doi.org/10.5281/zenodo.25729874)
+
 In boop. (Smirk & Laughter Games, 2022), a game for two players on a 6×6 board, each piece placed pushes
 its neighbours one square away; three kittens in a row graduate to cats, and three cats in a row win.
 This repository holds the paper
@@ -260,6 +262,7 @@ the orientation of play; most other outputs show the least of a position's eight
 
 ## Citation
 
+The release is archived on Zenodo as [doi:10.5281/zenodo.25729874](https://doi.org/10.5281/zenodo.25729874).
 `CITATION.cff` gives the citation; GitHub's "Cite this repository" button formats it.
 
 ## Licence
