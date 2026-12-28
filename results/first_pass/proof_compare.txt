@@ -1,0 +1,16 @@
+Positions from depth-3 bot games with a forced win, proof depth 7-10.
+Alpha-beta: total positions over iterative deepening (retreat.c, 20 s budget).
+df-pn: single run at the proof depth (dfpn2.c, rank initialization 16, 60 s budget).
+game plies_left proof_depth alpha_beta df_pn
+0 7 7 4667 1990
+1 7 7 10598 112474
+1 8 8 12689 221694
+1 9 9 330425 71373
+1 10 10 401147 109417
+1 11 9 562792 121841
+2 7 7 26611 142651
+2 8 8 212072 727988
+2 9 9 315677 >6029312(timeout)
+2 10 10 315525 >6029312(timeout)
+6 7 7 31288 48199
+6 8 10 2516765 1193794

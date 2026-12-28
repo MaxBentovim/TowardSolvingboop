@@ -1,0 +1,3 @@
+proof of the empty board's value (first player wins in 15 plies): 38252 positions, 35891 with the winner to move (22651 of them immediate wins), 2361 with the loser to move
+proof of the empty board's value (first player wins in 11 plies): 98053 positions, 94201 with the winner to move (65542 of them immediate wins), 3852 with the loser to move
+proof of the empty board's value (first player wins in 47 plies): 6474862 positions, 5957250 with the winner to move (3464200 of them immediate wins), 517612 with the loser to move

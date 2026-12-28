@@ -1,0 +1,110 @@
+# boop benchmark, version 2: {ROWS} positions for testing programs that play or solve boop, with exact values for the
+# solved small versions and, for the real game, forced wins and losses or the depth to which there is none.
+#
+# From "Toward Solving boop" (https://github.com/MaxBentovim/TowardSolvingBoop), MIT licence. Built by
+# scripts/build_benchmark.sh; benchmark/check_benchmark.py shows how to read it. Lines that start with # are
+# documentation, then comes one line of column names, then one line a position, fields separated by tabs.
+#
+# THE GAME
+#   Two players, an n x n board, p kittens and p cats each (the real game: n = 6, p = 8). Kittens start in the
+#   pool, cats out of play. A turn: place a kitten or a cat from the pool on an empty square. Every piece on the
+#   eight squares around it moves one square directly away, unless that square is occupied; a piece pushed off
+#   the board returns to its owner's pool; a kitten does not move cats; there are no chain reactions. Then, for
+#   the player who has just placed: three cats in a row win, and so do p cats on the board. Otherwise a line of
+#   three is removed (one, of the player's choice), and with all p pieces on the board and no line, any one
+#   piece is. A kitten removed this way graduates: it leaves the game and its owner gets a cat in the pool. A
+#   cat goes back to the pool. A line of the opponent's stays until the end of the opponent's own turn. A game
+#   that never ends is a draw.
+#
+# TWO RULE SETS
+#   They differ in one case, a player who ends up with both a line of three and all p pieces on the board:
+#     bga       the line comes first, so it must be removed (Board Game Arena's rules summary, and the paper)
+#     rulebook  the player chooses: a line, or any one piece (the printed rules)
+#   Test your program against the columns of the rules it plays. The values differ for {DIFFER} of the positions of
+#   the real game listed here, where both rule sets are searched equally deep, and for every position of the set
+#   rules-differ.
+#
+# COLUMNS
+#   id             a name for the position
+#   set            where it comes from (below)
+#   n, p           board size and pieces a player
+#   position       the rows from the top, separated by "/", then the cat totals of the player to move and of the
+#                  opponent, on the board and in the pool together. x and X are the kittens and cats of the player
+#                  TO MOVE, o and O the opponent's, "." an empty square. A player's other pieces are kittens.
+#   placements     legal placements: empty squares times the kinds of piece in the pool
+#   wins_now       how many of them win at once
+#   bga            the value for the player to move (below), under bga
+#   bga_next       how many different positions can follow, not counting wins and not merging mirror images: a
+#                  choice of what to remove gives several, and different placements can lead to the same one
+#   bga_best       for a win in 3 plies or more, every move that wins as fast as possible (left out on the real
+#                  board for wins in 9 or more)
+#   rulebook, rulebook_next, rulebook_best    the same under rulebook
+#   checked        which programs found the values (below)
+#   note           which game, what happened next
+#
+#   Moves: X:b3-a4,b3,c2 places a cat on b3 and removes the pieces on a4, b3 and c2 as they stand after the
+#   pushes. Columns are a, b, c ... from the left, rows 1, 2, 3 ... from the bottom.
+#
+# VALUES (a ply is one player's turn)
+#   win 5    the player to move can force a win in 5 plies, and in no fewer
+#   loss 4   the opponent can, in 4 plies, and the player to move cannot hold out longer
+#   draw     neither player can ever force a win (known only for the solved versions)
+#   open 8   neither player can force a win within 8 plies; beyond that the position can be a win, a loss or a draw
+#
+# SETS
+#   start              {N_start} empty boards: seven solved versions and two only searched, 6x6 with four pieces and the real game
+#   first-move         {N_first_move} positions after every distinct first placement on the solved boards. On the 5x5 board with four
+#                      pieces, five of the six openings draw under bga and lose under rulebook
+#   missed-win         {N_missed_win} wins in 5 (under bga) on the real board that a bot let slip; missed-20-41 is Fig. 3 of the
+#                      paper, and missed-8-8 and missed-27-10 are the two that turned a won game into a lost one
+#   after-missed-win   {N_after_missed_win} positions after those moves
+#   cycle              {N_cycle} final-stage positions that repeat for ever if X:b6 and X:a5 are played in turn, though
+#                      the player to move in the first has a forced win: a test of how repetition is handled
+#   loop               {N_loop} positions that depth-2 bots repeated three times
+#   bot-game           {N_bot_game} other positions from 77 decided games of depth-3 bots
+#   final-stage        {N_final_stage} random positions of the real game with every piece a cat
+#   exact              {N_exact} positions of the solved versions, up to 10 for every result and length and 40 draws; for the
+#                      5x5 board with four pieces 5 and 20, from random positions that need not be reachable
+#   exact-final-stage  {N_exact_final_stage} positions with every piece a cat, on small boards, up to 5 for every result and length
+#   rules-differ       {N_rules_differ} positions of the solved versions that have different results under the two rule sets
+#   The recorded games hold 3,721 positions, 3,401 up to symmetry; each is listed once, in the set named first.
+#
+# CHECKS
+#   Two engines written apart, src/boop.c with its searches and src/second.c, found the values. checked says, for both
+#   rule sets:
+#     both                      both engines, the same value
+#     both to 8, first and review to 10    the first engine says that nothing is forced within 10 plies; the second
+#                               looked 8 deep; the program of Astra, the AI system that reviewed the paper, 10
+#     first                     the first engine only
+#     first, review             the first engine and Astra's program
+#     layered, follows          the layered solver (src/retro.c); the value follows from its values of the next
+#                               positions, which a third program generated
+#   The solved versions were solved completely by both engines, and agree on every position, but for the 5x5 board with
+#   four pieces: there the second engine checked complete strategies for the empty board and all six openings under both
+#   rule sets, which prove the results and their lengths (scripts/check_5x5_4pieces.sh), and Astra's own solver gives
+#   every position the same value as the layered one. Astra's programs also confirmed every other value in this file.
+#   Placements, wins at once and next positions were counted by three programs: the two engines and
+#   certificates/check_certificate.py.
+#   All of it was written by AI systems, and no person has checked it. If your program disagrees, please report it.
+#
+# MOVE SEQUENCES FROM THE EMPTY BOARD (a quick test of a move generator)
+#   Every sequence of k turns, choices of what to remove counted separately; a game that is won ends there.
+#   Given for 1, 2, 3 ... turns. The two rule sets can differ only from the 5th turn on with three pieces, from the
+#   7th with four and from the 15th with eight; on the 3x3 board they do not differ in the numbers listed.
+#   3x3, 3 pieces, both:      9, 72, 528, 3696, 26480, 187624, 1384528, 10119136
+#   4x4, 4 pieces, bga:       16, 240, 3396, 45720, 591108, 7408436, 104864200
+#   4x4, 4 pieces, rulebook:  16, 240, 3396, 45720, 591108, 7408436, 106309608
+#   5x5, 3 pieces, bga:       25, 600, 13848, 308064, 13856456, 604844064
+#   5x5, 3 pieces, rulebook:  25, 600, 13848, 308064, 13905536, 608737408
+#   6x6, 8 pieces, bga:       36, 1260, 42900, 1421952, 45923628, 1446759704
+#
+# FINGERPRINTS OF THE COMPLETE SOLUTIONS
+#   To compare a solution of your own with ours, write one line for every position that can be reached from the
+#   empty board (also by declining a win), merging mirror images and rotations:
+#     BOARD CATS CATS RESULT PLIES      for example, on 5x5 with three pieces,  ...../...../...../...../..... 0 0 win 15
+#   with BOARD the first of the position's eight images in ASCII order, RESULT win, loss or draw for the player to
+#   move, and PLIES the length, 0 for a draw. Sort the lines as bytes (LC_ALL=C sort) and take the SHA-256 of the file.
+#   For a final stage, list every position in which each player has p cats and fewer than p of them on the board,
+#   and the opponent has no three in a row.
+{FINGERPRINTS}
+#

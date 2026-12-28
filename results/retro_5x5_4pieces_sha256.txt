@@ -1,0 +1,65 @@
+# SHA-256 of the tables of values of boop(5,4), one for each layer and rule set.
+# Columns: rules, layer (cat totals of the player to move and of the opponent), positions, checksum.
+#
+# A second solver, written apart from ours by the AI system Astra for its review of version 1.5, gives the same 50
+# checksums: we compiled it, ran it on our server and had it write its values in the order below.
+#
+# Format: two bytes a position, the lower byte first. An odd number d is a win in d plies for the player to move, an
+# even one a loss in d plies, and 65535 a draw.
+# Order: the candidate positions of the layer that are their own canonical images. Squares are numbered from 0, row by
+# row from the top left, and a set of squares is the number with those bits. The canonical image, of a position's
+# eight, has the least set of cats, then the least set of the opponent's pieces, then the least of the mover's.
+# Positions are sorted by the numbers on the board of the mover's kittens, the mover's cats, the opponent's kittens and
+# the opponent's cats, in this order; then by the set of occupied squares, as a number; then by the pieces on them, as a
+# number in base 4 whose lowest digit belongs to the lowest occupied square, with 0 for a kitten and 1 for a cat of the
+# mover, 2 for a kitten and 3 for a cat of the opponent.
+bga (0,0) 602744 9a3d4515c85ab6948f0592f6285e33f96a7966a795749afa203204300dcbaa74
+bga (0,1) 2313607 672df01d0ad4a7acd58be6e7f258cd7e716a9343975f20585f81014cd8188ad3
+bga (0,2) 3422973 09e7e92e2eb48fb6924ea2c0bf21400b18bd0783b990e2372bab033e7bf5a3f3
+bga (0,3) 2302666 40b8a5c5ac4ff04d2c9b2f69683813aff4355bca89c9fd4ba0dda8a1da146ee6
+bga (0,4) 591803 6de5603e39467afa93804c62d3fef7a4b0badb46d3e2db94dd297d5b02cc0680
+bga (1,0) 2313607 e2fbe3685deb28b12319cabaee0fe9ff9a4636bd06b9ce3d9c2f909e8cd15f3e
+bga (1,1) 8888145 0f471d07ce206954e0e7cdcb834b90250f8ccd5e3f288ec0b95c7648d75bf587
+bga (1,2) 13152354 c603ea2fc4656e3019e584b43c3565e21d1458f024aedb3284bc1586c79fc0cd
+bga (1,3) 8846416 ef0f4943673e9b252b9cbbafd9983e65e8146d174001babdfe71900ac8ef5bc8
+bga (1,4) 2271878 14721ec8b678f8008bb780a84f1a00ec61af7127689efcf1e7b9876f239ac32b
+bga (2,0) 3422973 cd5157592eaff5c18828ce96c49779d9d2140b63404af3c0a4ac0832226e6d66
+bga (2,1) 13152354 a4426d8f1cc3c97be0f99c5b48990115b5d8806edf66367575fb99898b2f4136
+bga (2,2) 19463097 ac297e6a357bdc3df70505c5ae71060b936e357eccbe604220d33f825a927d2d
+bga (2,3) 13090691 3cefdef02eb2cc16a23ac028c6b9baf36a6f080e1655be65759ebd5a09766a65
+bga (2,4) 3361310 47fdc3952f2afc787790fe804d38d66998921d4986a95657ee14f5677550ff0c
+bga (3,0) 2313607 13707e1aebc1f524b53ab9066c4afef360da7ed5fc533d8488ed69eaacffd83b
+bga (3,1) 8888145 6f419d7183524eba5777c89ef2c310cca13504d662b916521d23731837c1611a
+bga (3,2) 13152354 26c70fd4e8988e761ee18c933549e2565ae174babfeaa6508487d7312e439601
+bga (3,3) 8846416 433ba74ed96699b2274d5cc44273b580ab5cc0971ad02e7addd1622e55b2470d
+bga (3,4) 2271878 b3787cea798eb309fd07d662fcbdc67a32e3aad3172ac99492dab40bf56f6190
+bga (4,0) 602744 a1aae9a95c351db97ad5075fed908484912b23ed05b57a503c5e80b803460524
+bga (4,1) 2313607 429658823aa31b7f750f9ba6aaeb0e5d99501b08eed9323ab955673493c8e771
+bga (4,2) 3422973 d862a24ba16ee9059f6504b11f25ab804b7454ba42e55a47f7213f67b84ac366
+bga (4,3) 2302666 e485cfe68bbcbc50037e4317a813b3d601f36a2f4314954f0eb275849df8c4e9
+bga (4,4) 591803 6c6d524cc0ca398aaa91084e53c9c1b655884bfbba52c8d28c6f27c0e5176b34
+rulebook (0,0) 602744 82bffc7a8db68e965b6978d8c16731bc37061bb4bfd658f98298abf22a2a9d4e
+rulebook (0,1) 2313607 97908dc4a4d3371c4a3c846deb90c3dc2565240976e4a97d6f1261eb27068b66
+rulebook (0,2) 3422973 ef3d7254140fba5e00aa56957ff67871be1f7305fd4d4d8ec1dac775ab22ce05
+rulebook (0,3) 2302666 94cbd714aa76613733920b55a89617584dc96875737504d4bf8a38f540479ba5
+rulebook (0,4) 591803 8ae56e5e39eb9853d2339bb9740583734fbe5d53bd3694936a3f2496e81d7499
+rulebook (1,0) 2313607 791f96e5af150605a240e7920a35ae2beced34837798d30e859392c5ff68f917
+rulebook (1,1) 8888145 8ee7afe7abe4e7bbd8654a1dd431e74d4694bddd91112ed3c32b1b4b925ac03d
+rulebook (1,2) 13152354 1e462c7e652d4e3ad88e7c3bce309c8b8e75598500608ecbf5820641a3c56645
+rulebook (1,3) 8846416 e704ab72124222868db0f440cdd30ee508de1376e3c28ed9c2cda35aa3a51651
+rulebook (1,4) 2271878 ee41255a3a77f3e33a8aa03aa671c91c4aac01bc36837a5b0cc596fb0a91fe52
+rulebook (2,0) 3422973 78c831e68f0ad2482f1679fcef408ca8681d092012b9032d5ed0e2f48aff17d9
+rulebook (2,1) 13152354 11cdade9e364878c3a062ed4a001a81eeba50e3de9dceb0cd486ba185c58c7c9
+rulebook (2,2) 19463097 544a514a4d6f300f0a2405488181ca3ee5c0c98c4de3b7e707790dbbba177fa9
+rulebook (2,3) 13090691 f79afb2d9df97c5ced604b73cae2c40ecbef874f4341da98c91ccb50348291b0
+rulebook (2,4) 3361310 714270ce63da25b58de00981f46a08034ec4cfc73c63a5dcd1cbed585eb6a85b
+rulebook (3,0) 2313607 c1da0c433714ae07475e9a84bb81f0ff6e13485a92704825bb5d0ab51e1eb55f
+rulebook (3,1) 8888145 21cdb6497520f0e7c65b26170662106d5530f53d50c62448bde75c11f229a4d2
+rulebook (3,2) 13152354 e61dc51b89d5512a21de1d8b272019c7daf502556927071834f0defa140181be
+rulebook (3,3) 8846416 80c0ba672835d23b1628910fe1a889634dcc6d3d5c0ce6bc78f44fa0010ad8e2
+rulebook (3,4) 2271878 50bb92dbc47118ade6aacb2a0aace610830bc327ee547de04e6392389d4c7e10
+rulebook (4,0) 602744 482aa5fb6255f677e51b4b008200d71cdd4cf755068cf9b924bc242e4f53aae7
+rulebook (4,1) 2313607 b00f77ba76ab46ed002096f02d1497676605789b5444494ae5ceab918bc10516
+rulebook (4,2) 3422973 c4649b05679e47b31fd41c9fc79284f40aa1b5fffa2eb12f9b87bca47ced7f25
+rulebook (4,3) 2302666 306cfcc27a34aad402ed825c592a4696fa04b7133ee3120985bed06ebcc11175
+rulebook (4,4) 591803 6c6d524cc0ca398aaa91084e53c9c1b655884bfbba52c8d28c6f27c0e5176b34

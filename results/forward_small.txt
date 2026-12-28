@@ -1,0 +1,28 @@
+N=5 P=3 depth  1 (first win?): no  nodes 1 (+1)  0.0s
+N=5 P=3 depth  2 (second win?): no  nodes 3 (+2)  0.0s
+N=5 P=3 depth  3 (first win?): no  nodes 35 (+32)  0.0s
+N=5 P=3 depth  4 (second win?): no  nodes 73 (+38)  0.0s
+N=5 P=3 depth  5 (first win?): no  nodes 269 (+196)  0.0s
+N=5 P=3 depth  6 (second win?): no  nodes 675 (+406)  0.0s
+N=5 P=3 depth  7 (first win?): no  nodes 3996 (+3321)  0.0s
+N=5 P=3 depth  8 (second win?): no  nodes 8987 (+4991)  0.0s
+N=5 P=3 depth  9 (first win?): no  nodes 28923 (+19936)  0.0s
+N=5 P=3 depth 10 (second win?): no  nodes 46800 (+17877)  0.1s
+N=5 P=3 depth 11 (first win?): no  nodes 229380 (+182580)  0.4s
+N=5 P=3 depth 12 (second win?): no  nodes 338900 (+109520)  0.6s
+N=5 P=3 depth 13 (first win?): no  nodes 860058 (+521158)  1.4s
+N=5 P=3 depth 14 (second win?): no  nodes 1051861 (+191803)  1.7s
+N=5 P=3 depth 15 (first win?): YES  nodes 1293481 (+241620)  2.2s
+RESULT N=5 P=3 FIRST plies=15 nodes=1293481 ttstores=248355 time=2.2
+N=6 P=3 depth  1 (first win?): no  nodes 1 (+1)  0.0s
+N=6 P=3 depth  2 (second win?): no  nodes 3 (+2)  0.0s
+N=6 P=3 depth  3 (first win?): no  nodes 46 (+43)  0.0s
+N=6 P=3 depth  4 (second win?): no  nodes 101 (+55)  0.0s
+N=6 P=3 depth  5 (first win?): no  nodes 468 (+367)  0.0s
+N=6 P=3 depth  6 (second win?): no  nodes 1984 (+1516)  0.0s
+N=6 P=3 depth  7 (first win?): no  nodes 8786 (+6802)  0.0s
+N=6 P=3 depth  8 (second win?): no  nodes 22087 (+13301)  0.1s
+N=6 P=3 depth  9 (first win?): no  nodes 84444 (+62357)  0.2s
+N=6 P=3 depth 10 (second win?): no  nodes 163437 (+78993)  0.4s
+N=6 P=3 depth 11 (first win?): YES  nodes 1436247 (+1272810)  3.3s
+RESULT N=6 P=3 FIRST plies=11 nodes=1436247 ttstores=305148 time=3.3

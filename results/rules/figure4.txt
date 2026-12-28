@@ -1,0 +1,12 @@
+# Fig. 4: ..X..O/....../..X..X/....../X...OX/..xOX. 6 7, the player to move (x) puts a kitten on f3.
+# Columns: move, position from the opponent's side, value for the opponent, who moves next: win D or loss D if a player
+# can force a win within seven plies, else open 7. Found by src/kclass.c and src/second.c alike.
+x:f3-f4,f3,f2 ..O..X/....../..O.../....../O...X./..oXO. 7 7 win 1
+x:f3-c6 .....X/....../..O..O/.....o/O...XO/..oXO. 7 6 open 7
+x:f3-c4 ..O..X/....../.....O/.....o/O...XO/..oXO. 7 6 win 7
+x:f3-f4 ..O..X/....../..O.../.....o/O...XO/..oXO. 7 6 open 7
+x:f3-f3 ..O..X/....../..O..O/....../O...XO/..oXO. 7 7 win 1
+x:f3-a2 ..O..X/....../..O..O/.....o/....XO/..oXO. 7 6 open 7
+x:f3-f2 ..O..X/....../..O..O/.....o/O...X./..oXO. 7 6 open 7
+x:f3-c1 ..O..X/....../..O..O/.....o/O...XO/...XO. 7 7 open 7
+x:f3-e1 ..O..X/....../..O..O/.....o/O...XO/..oX.. 7 6 open 7

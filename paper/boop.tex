@@ -1,0 +1,484 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\raggedbottom
+\newcommand{\bp}[2]{boop$(#1,#2)$}
+\input{numbers}
+
+\begin{document}
+
+\title{Toward Solving boop: Exact Small Variants and the Cost of the Full Game}
+\titlerunning{Toward Solving boop}
+\author{Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim}
+\authorrunning{Claude Opus 5.5 and 5.6, as prompted by M. Bentovim}
+\institute{}
+
+\maketitle
+
+\begin{abstract}
+In boop., a game for two players on a $6\times6$ board, each piece placed pushes its neighbors one square away; three kittens in a row graduate to cats, and three cats in a row win. We ask what it would take to solve the game. As we model them, the printed rules and Board Game Arena's summary differ in one case, a player with both a line of three and every piece on the board: the summary has the line removed first, while the printed rules let the player choose to take back any one piece instead. We study both. Our main result is a strong solution of the $5\times5$ variant with four pieces a player. Under either reading the first player wins in \FFPlies{} plies, and only by opening in the center; every other opening draws with the line first and loses with the choice, in \PrintedSecondPlies{} more plies. A solver that another AI system wrote independently gives each of the \FFCand{} candidate positions the same value. With three pieces a player the first player wins on $5\times5$ and $6\times6$ boards, in 15 and 11 plies, and the $3\times3$ and $4\times4$ variants are draws by endless play. The real game has $\CandFilt$ candidate positions up to symmetry. They fall into \LayerPairs{} pairs of layers that can be solved one at a time, since a player's cats never turn back into kittens. Neither player can force a win within \DeepestNoWin{} plies of the opening. With random openings and the line first, our depth-3 bot won \SeatLineThree\% of \SeatDecidedLineThree{} decided self-play games as first player; whether the choice shifts that balance our games do not settle. The bots let forced wins in five plies slip as early as \MissedFar{} plies before the end, and at least twice turned a won position into a lost one, so the length of their games says little about the length of perfect play. At the rates that the $5\times5$ solution measured, a strong solution of the real game would need some $\FullLookups$ successor lookups, about $\FullCoreYears$ core-years, and a dense table of two-bit values for its largest pair of layers alone would take \LayerPairPB~PB.
+\keywords{boop \and Solved games \and Retrograde analysis \and Proof search \and Proof-number search \and Game complexity}
+\end{abstract}
+
+\section{Introduction}
+
+boop.\ is an abstract game for two players designed by Scott Brady and published in 2022 by Smirk \& Laughter Games~\cite{BoopRules}, the commercial version of his Gekitai$^2$ of 2020~\cite{Richoux2024}; the publisher writes the name in lower case with a full stop, which we drop from here on. Each player starts with eight kittens. Players take turns placing a piece on an empty square of a $6\times6$ board, the ``bed'', and the new piece pushes, or ``boops'', every adjacent piece one square away. Three of a player's kittens in a row graduate: they leave the board and the player gains three cats. Three cats in a row win. The game is played online, among other places on Board Game Arena~\cite{BGA}.
+
+Richoux combined Monte Carlo tree search with combinatorial optimization to play boop; his program won 35 of 51 games against people on Board Game Arena and, when he wrote in June 2024, ranked 56th of 5,316 players there~\cite{Richoux2024}. His agents disagree on the balance between the seats: playing against itself, plain Monte Carlo tree search won 47 of 100 games as the first player, a purely heuristic agent 60, and his combined program only 7. He attributes the last result to the heuristic, which, applied repeatedly, favors defense; he judges the game balanced while noting that 100 games are too few to settle the question, and reports that some highly ranked players on Board Game Arena consider the second seat favorable. We searched the web and arXiv on 25 December 2026 for the names boop and Gekitai together with words for solving a game, perfect play and the number of positions, and found no exact solution of the game or of a variant of it, and no count of its positions; Sect.~\ref{sec:related} names the programs that play it.
+
+A game is \emph{solved} when its value with perfect play is known: \emph{weakly} if a strategy is known that achieves that value from the starting position, \emph{strongly} if the value of every position is known~\cite{Allis1994}. Exhaustive retrograde analysis solved Awari, whose positions can repeat, as a draw~\cite{Romein2002}, and Pentago, with $3.0\times10^{15}$ positions up to symmetry, as a first-player win~\cite{Irving2014}; endgame databases combined with forward proof search solved checkers as a draw~\cite{Schaeffer2007}; and Othello, with about $10^{28}$ positions, was solved as a draw in a preprint of 2023, revised in 2024~\cite{Takizawa2023}. Van den Herik, Uiterwijk and van Rijswijck concluded that the size of the search that a solution needs matters more than the number of positions in the game~\cite{vandenHerik2002}. For boop we try to measure both.
+
+We formalize the rules (Sect.~\ref{sec:rules}) and report what exact solvers and forced-win searches establish on a two-core server and four cores of a personal computer, and what they say about the cost of solving the full game. Our contributions are:
+\begin{itemize}
+\item structural properties of the rules (Sect.~\ref{sec:properties}): a player's number of cats never falls, so the positions fall into \LayerPairs{} coupled pairs of layers within which all repetition happens; when a turn starts, neither player has all their pieces on the board; a short formula bounds from below the number of turns a player needs to win; and the candidate positions number exactly 165,008,109,983,430,185 up to symmetry;
+\item exact solutions of the game on small boards with three or four pieces a player, among them a strong solution of \bp{5}{4} over all \FFCand{} of its candidates, with its costs measured; the same under the printed rules, which differ in one choice; exact solutions of the final stage, in which every piece is a cat, on small boards; and limits on forced wins with four pieces on the $6\times6$ board (Sect.~\ref{sec:small});
+\item measurements on the full game (Sect.~\ref{sec:full}): no forced win within \DeepestNoWin{} plies of the opening, and how the cost of showing this grows with depth, for four searchers; the balance between the seats under alpha-beta bots of four strengths; where play repeats; and how often bots miss short forced wins;
+\item scenarios, with their assumptions, for what a weak or strong solution would cost, the latter scaled from the measured costs of \bp{5}{4} (Sect.~\ref{sec:cost}), and a package of code and raw outputs that reproduces every number in this paper, with a second engine, certificates that a short separate program checks, and a benchmark for other programs (Sect.~\ref{sec:verification}).
+\end{itemize}
+This is version~1.6 of the paper. A fourth review by another AI system reproduced the solution of \bp{5}{4}, value for value, with a solver of its own. It also found faults in the programs and in the text of version~1.5, which this version corrects; none of them changes the value of a game (Sect.~\ref{sec:verification}). Version~1.5 added the comparison with the printed rules (Sects.~\ref{sec:printed} and~\ref{sec:printedplay}), a second engine, certificates, and larger samples of bot games; version~1.4 added the solution of \bp{5}{4} (Sect.~\ref{sec:fivefour}). The package's change log gives the rest of the history.
+
+\section{Rules}\label{sec:rules}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.56cm,y=0.56cm]
+  \newcommand{\bed}[1]{%
+    \draw[step=1,gray!60,shift={(#1,0)}] (0,0) grid (6,6);
+    \draw[thick,shift={(#1,0)}] (0,0) rectangle (6,6);}
+  \newcommand{\kit}[4]{\filldraw[draw=black,fill=#4] (#1+#3-0.5,6.5-#2) circle (0.2);}
+  \newcommand{\cat}[4]{\filldraw[draw=black,fill=#4] (#1+#3-0.5,6.5-#2) circle (0.36);}
+  % before
+  \bed{0}
+  \kit{0}{2}{4}{white}\kit{0}{4}{2}{white}
+  \kit{0}{2}{6}{gray}\kit{0}{2}{3}{gray}\kit{0}{3}{4}{gray}\cat{0}{3}{5}{gray}
+  \draw[dashed] (4.5,4.5) circle (0.36);
+  \draw[-{Latex[length=1.6mm]},thick] (5.75,4.5) -- (6.9,4.5);
+  \draw[-{Latex[length=1.6mm]},thick] (3.3,3.3) -- (2.7,2.7);
+  \node[font=\scriptsize] at (3,-0.7) {before};
+  % after
+  \bed{9}
+  \kit{9}{2}{4}{white}\kit{9}{4}{2}{white}\kit{9}{2}{5}{white}
+  \draw[very thick] (13.5,4.5) circle (0.36);
+  \kit{9}{2}{3}{gray}\kit{9}{4}{3}{gray}\cat{9}{3}{5}{gray}
+  \node[font=\scriptsize] at (12,-0.7) {after};
+\end{tikzpicture}
+\caption{A boop. The light player places a kitten on the ringed square. The dark kitten to its right is pushed off the board and returns to its owner's pool, and the dark kitten below it to the left moves one square diagonally (arrows). The light kitten to its left does not move, since the square beyond it is occupied, and the dark cat below it does not move, since kittens do not boop cats. Small disks are kittens, large ones cats.}\label{fig:boop}
+\end{figure}
+
+We write \bp{N}{P} for the game on an $N\times N$ board in which each player has $P$ kittens and $P$ cats; the real game is \bp{6}{8}. A player's \emph{pool} holds the pieces they may place: at the start, their $P$ kittens; their cats start out of play. Players alternate turns, and a turn, which we call a \emph{ply}, goes as follows.
+\begin{enumerate}
+\item \emph{Placing.} The player places a kitten or a cat from their pool on an empty square.
+\item \emph{Booping.} Each piece on one of the eight squares adjacent to the new piece moves one square directly away from it, unless the square it would move to is occupied. A piece pushed off the board returns to its owner's pool. A kitten does not move cats; a cat moves kittens and cats. Only the placed piece boops: there are no chain reactions (Fig.~\ref{fig:boop}).
+\item \emph{Lines.} If three of the player's pieces now lie on consecutive squares of a row, column or diagonal and all three are cats, the player wins. Otherwise, if there is any such line of three, the player chooses one and removes its pieces from the board: each kitten graduates, leaving the game and putting one of the player's cats in their pool, and each cat returns to the pool. On a longer line the player chooses any three consecutive pieces. Other lines stay on the board.
+\item \emph{All pieces on the board.} Otherwise, if all $P$ of the player's pieces are on the board, the player wins if they are all cats, and otherwise removes one of them: a kitten graduates and a cat returns to the pool.
+\end{enumerate}
+Only the player who has just placed a piece can win or remove pieces: a line of the opponent's, formed by a boop, stays on the board, and counts on the opponent's next turn only if it is still there after the opponent has placed a piece and booped.
+
+This is our model of Board Game Arena's rules summary~\cite{BGA}; we did not test its implementation. The printed rules~\cite{BoopRules}, as we model them, differ from it by one choice, that of a player who has both a line of three and all eight pieces on the board. The summary checks for lines first and applies the eight-piece rule only if all eight pieces are still on the board; the printed rules let the player choose which to act on, a line or any one piece. We speak of \emph{the line first} and of \emph{the choice}, and take the line first unless we say otherwise. Section~\ref{sec:printed} solves the small variants with the choice too, and Sect.~\ref{sec:printedplay} measures how much it matters in the real game.
+
+That a player can win only on their own turn, and that a player who makes several lines chooses one of them, the questions and answers that Dized publishes for the game confirm~\cite{BoopFAQ}. Four things are our decisions. A player with all eight pieces on the board and no line must take one back: the printed rules say that such a player \emph{may} graduate a kitten or return a cat, but a player who declined could be left with no piece to place, and the summary, like the questions and answers for the holiday edition~\cite{BoopHalls}, makes it compulsory. A win comes before any removal. A game that never ends is a draw, since the rules say nothing about repetition. And the smaller boards and sets of pieces are ours.
+
+A \emph{position} is the contents of the board, each player's total number of cats, on the board or in the pool, and the player to move; the pools follow from these. We record positions from the point of view of the player to move and merge the eight symmetries of the board. A position is a \emph{win}, \emph{loss} or \emph{draw} for the player to move, and a win \emph{in $d$ plies} if that player can force a win whose last ply is at most the $d$-th from now.
+
+\section{Properties of the Rules}\label{sec:properties}
+
+\begin{lemma}[Cats never revert]\label{lem:cats}
+A player's total number of cats, on the board and in the pool, never decreases. It increases exactly when kittens of that player graduate.
+\end{lemma}
+
+\begin{proof}
+A cat leaves the board only by being pushed off it, by being part of a line that is removed or by being removed under the all-pieces rule, and in each case it returns to its owner's pool. Only graduation turns a kitten into a cat, and nothing turns a cat into a kitten. \qed
+\end{proof}
+
+Group the positions into \emph{layers} by the pair of cat totals, the player to move's first. By Lemma~\ref{lem:cats}, a position can recur only if no kitten graduated in between. Since positions are recorded from the point of view of the player to move, a ply in which no kitten graduates takes a position of layer $(a,b)$ to one of layer $(b,a)$, and a graduation raises the total $a+b$. The layers $(a,b)$ and $(b,a)$ thus depend on each other, and form one unit of computation: a \emph{pair} $\{a,b\}$. There are $(P+1)(P+2)/2$ pairs, \LayerPairs{} for $P=8$: 36 with $a\ne b$ and 9 with $a=b$; every cycle of play lies within one. The last pair, in which both players have $P$ cats, is the \emph{final stage}. A strong solution can be computed pair by pair, in decreasing order of the total number of cats, each pair needing only its own positions and the values of pairs already solved, much as Irving solved Pentago one number of stones at a time~\cite{Irving2014}. Unlike a number of stones in Pentago, a pair of boop can cycle, so each must be solved to a fixed point, and the number of pieces on the board can both rise and fall within it; we have not looked for further structure there. Section~\ref{sec:fivefour} solves \bp{5}{4} this way.
+
+\begin{lemma}[Pieces on the board]\label{lem:onboard}
+When a turn starts, each player has at most $P-1$ pieces on the board, and the player who has just moved does not have three cats in a row.
+\end{lemma}
+
+\begin{proof}
+A player whose turn ends without a win has fewer than $P$ pieces on the board: if all $P$ were there after booping, either a line was removed or the all-pieces rule removed a piece. During the opponent's next turn, the player's pieces can leave the board but none can arrive. Three cats in a row of the player who has just moved would have won the game at the end of their turn. \qed
+\end{proof}
+
+In the final stage this makes winning easy for a player who starts a turn with $P-1$ cats on the board: Proposition~\ref{prop:lastcat} below shows that such a player can usually win at once.
+
+\begin{lemma}[Turns to win]\label{lem:turns}
+Suppose that when one of a player's turns starts, the player has $C$ cats in all, $c$ of them on the board, and $k$ kittens on the board. Then the player cannot win before their $t$-th turn, counting this one, where $t=\max(1,3-c)$ if $C\ge3$, and $t=\max(1,3-c-k)+3-C$ if $C<3$.
+\end{lemma}
+
+\begin{proof}
+A win needs at least three of the player's cats on the board at the end of the winning turn: three in a row, or all $P\ge3$ pieces. The player's pieces arrive on the board only by the player's own placements, one a turn, and a win is checked only after a placement, so $t\ge\max(1,3-c)$. If $C<3$, at least $3-C$ of those cats do not exist yet. By Lemma~\ref{lem:cats} they come from graduations, which happen only at the end of the player's own turns and need at least three of the player's pieces on the board, in a line or under the all-pieces rule; so the first can come no earlier than turn $\max(1,3-c-k)$. Each new cat enters the pool and needs a placement of its own in a later turn. \qed
+\end{proof}
+
+From the opening each player needs at least six turns, so the first player cannot win before ply 11 nor the second before ply 12; with three pieces on the $6\times6$ board the first player wins in exactly 11 (Sect.~\ref{sec:small}). A search that asks whether a player can force a win within $d$ plies can therefore stop wherever that player has fewer turns left than the lemma requires.
+
+Call a position a \emph{candidate} if it satisfies Lemma~\ref{lem:onboard}: each player has at most $P-1$ pieces on the board, and no more kittens or cats than their totals allow, and the player who has just moved has no three cats in a row.
+
+\begin{proposition}[Candidates]\label{prop:size}
+{\sloppy Up to symmetry, the candidates of \bp{6}{8} number 165,008,109,983,430,185, and the positions that satisfy the first condition of Lemma~\ref{lem:onboard} number 172,120,088,077,943,070. Its final stage has 2,280,408,237,848 candidates.\par}
+\end{proposition}
+
+\begin{proof}
+By Burnside's lemma, the number of classes is the average over the eight symmetries of the number of positions that each leaves unchanged. A position that a symmetry fixes is constant on each cycle of the symmetry's permutation of the squares, so for each pair of cat totals its count is a sum, over the numbers of each kind of piece on the board, of products of multinomial coefficients over the cycles. For the second condition we enumerate the sets of squares that the cats of the player who has just moved can occupy without three in a row, by a short C program for the identity and over unions of cycles for the other symmetries, and count the other pieces on the remaining squares. The script \texttt{count\_positions.py} does this; it reproduces the numbers of final-stage positions of all eleven small final stages that our solver enumerated one by one (Table~\ref{tab:stage}). \qed
+\end{proof}
+
+The largest single layer, $(4,4)$, has $\LayerOrdered$ candidates, and the largest pair, $\{\LayerPairA,\LayerPairB\}$, has $\LayerPair$: a dense table storing two bits for each would take \LayerPairPB~PB (\LayerPairInvPB~PB without the second condition). The pairs in which both players have at least six cats hold $\BothSix$ candidates, and those in which both have at least seven $\BothSeven$. Candidates include positions that cannot arise in play: for the five variants on $4\times4$ to $6\times6$ boards that we solved exactly (Sect.~\ref{sec:small}), \ReachMin\% to \ReachMax\% of the candidates are reachable from the start (Table~\ref{tab:small}).
+
+\begin{proposition}[The last cat]\label{prop:lastcat}
+In the final stage of \bp{N}{P} with $N^2>5(P-1)$, as in \bp{6}{8}, a player who starts a turn with $P-1$ cats on the board can win at once.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:onboard} the opponent has at most $P-1$ pieces on the board, so at least $N^2-2(P-1)$ squares are empty, and the player has one cat left to place. A placement pushes one of the player's cats off the board only from a square next to it with no square beyond the cat in that direction: three squares for a cat on an edge or in a corner, none for any other cat. The player's cats thus rule out at most $3(P-1)$ squares, fewer than the empty ones. A cat placed on any other empty square leaves all $P$ of the player's cats on the board, which wins under the all-pieces rule if a line of three cats has not won already. \qed
+\end{proof}
+
+The condition matters: on the $4\times4$ board with five cats a player, where $16<20$, \SevenFailN{} of a million sampled positions in which the player to move has four cats on the board offer no immediate win, while a million samples on each of four boards that meet it, \bp{6}{8} among them, all do. In the final stage of \bp{6}{8}, \SevenCount{} candidates, \SevenShare\% of the stage, have seven cats of the player to move on the board, and are thus immediate wins.
+
+Since a repetition does not end the game, whether the player to move can force a win within $d$ plies depends only on the position and on $d$, not on how the position was reached. The forward searches of Sect.~\ref{sec:method} can therefore share results between transpositions without the graph-history interaction problem~\cite{Kishimoto2004}, which arises for proofs of draws; bounded searches do not attempt those.
+
+\section{Method}\label{sec:method}
+
+\paragraph{Engine.} A board is a set of 64-bit masks, and a position is packed into 128 bits: the squares of each player's pieces, the squares holding cats, and the two cat totals. A move generator applies the rules of Sect.~\ref{sec:rules}, with every choice of line and every choice under the all-pieces rule, and returns each successor from the opponent's point of view, reduced to the least of its eight symmetric images. Compiled with a switch, it follows the printed rules instead. Section~\ref{sec:verification} describes its validation.
+
+\paragraph{Exhaustive solver.} For small variants, a breadth-first search enumerates every position reachable from the start by legal moves, including the successors of positions in which the player to move can win at once. Retrograde analysis then labels wins and losses with their distance to the end, keeping for each position a count of successors not yet known to be wins for the opponent; a position with an immediate win is a win in one ply. Positions never labeled are draws: from them neither player can force the game to end. A separate pass checks every label against the labels of all successors. We measure a proof of a win by the number of distinct positions in a proof graph in which the winner plays a fastest win, the first in our move order, and every reply of the loser is included; transpositions are merged, and the graph need not be the smallest proof. In \emph{final-stage mode} the solver starts instead from every candidate position of the final stage and solves the stage completely.
+
+\paragraph{Layered solver.} To solve a variant over all its candidates, a second solver indexes each layer combinatorially instead of hashing. A candidate's \emph{raw rank} is the offset of its numbers of each kind of piece on the board, plus the colex rank of its set of occupied squares times the number of ways to assign the pieces to them, plus the rank of its assignment; a bitmap over raw ranks marks the candidates that are their own canonical images, and a count stored with every 448 bits turns a raw rank into an index in a table of two-byte values, each a distance to the end that is odd for a win and even for a loss, or a mark for a draw. Pairs are solved in decreasing order of the total number of cats, each by passes over its unresolved positions. In pass $t$ a position becomes a win in $L+1$ plies if a successor is a known loss in $L\le t-1$ plies, with $L$ the least such; and once all its successors are known, a win in $L+1$ if one is a loss, else a draw if one is a draw, else a loss in $W+1$ plies, with $W$ the longest of the successors' wins. Every position at distance $d$ is then resolved by the end of pass $d$, and the distances are those of optimal play, in which the winner wins as fast as possible and the loser loses as slowly as possible. A pass that resolves nothing jumps to the next pass at which a known loss can resolve a position, or ends the pair, whose unresolved positions are draws. A check pass then tests every candidate's value against its successors with the same conditions, and looks up the candidate itself, which must lead back to its own entry; if one value fails, the solver reports nothing. A forward pass from the empty board marks the positions reachable in play. The solver runs in threads, keeps its tables in a work folder, which records the variant and the rules, and can stop and resume at any point of a pass. Its proof graphs, measured as for the exhaustive solver, break ties between equally fast wins by index order rather than by order of discovery.
+
+\paragraph{Forward search.} To decide whether a forced win exists within $d$ plies without enumerating positions, a depth-bounded AND/OR search uses iterative deepening on $d$: odd depths ask whether the player to move can force a win, even depths whether the opponent can. A transposition table records, for each position and role, the least depth at which a win has been proved and the greatest at which none exists. Moves are ordered by a static evaluation (cat totals, cats on the board, two-in-a-row threats, pieces on the board), a history table~\cite{Schaeffer1989} and the table's verdicts. We call this search \emph{alpha-beta}, since it is a null-window alpha-beta search on a win/no-win value. The \emph{bounded} search is the same with one addition: it gives up on a node where the attacking player has fewer turns left within the depth than Lemma~\ref{lem:turns} requires, which loses no win. A \emph{refined} version of alpha-beta, without the bound, adds the move that proved or refuted each position, two killer moves per ply and two-way table buckets. A fourth searcher is depth-bounded depth-first proof-number search (df-pn)~\cite{Allis1994pns,Nagai2002} with weak proof numbers~\cite{Ueda2008}, the $1+\varepsilon$ trick~\cite{Pawlewicz2007}, initial proof and disproof numbers from move counts or from the evaluation's ranking of moves, and a second table that keeps solved results across depths.
+
+\paragraph{Bots.} A bot of depth $d$ plays the move with the best negamax value at depth $d$ under alpha-beta pruning, with a static evaluation of cat totals (each cat worth 1,000 points), cats and pieces on the board, and two-in-a-row threats, plus a random term of at most 8 points at the leaves. At every node of its search, leaves included, a bot first checks whether the player to move can win at once, so a bot of depth $d$ sees every win that ends within $d+1$ plies, and it takes an immediate win when it has one. The first two plies of every game are random. A game ends with a win; when a position recurs for the third time with the same player to move, counting positions that are equal up to symmetry, which we call a \emph{loop}; or after 300 plies.
+
+\paragraph{Other tools.} A sampler draws candidate positions of a final stage, either uniformly over placements of the pieces or with given numbers of cats on the board, and classifies each by forward search. A backward search takes a recorded bot game and, starting from its end, asks at each earlier position whether the eventual winner can be proved to force a win, until two positions in a row fail. A scan classifies every position of the recorded games by forward search to five plies. A greedy bot, which plays the move of best evaluation plus random noise, counts legal placements and graduations.
+
+\paragraph{Implementation.} The programs are C, about 4,500 lines, compiled at \texttt{-O3}, and all but the layered solver are single-threaded. Unless we say otherwise, every run used one core of a two-core 2.3~GHz Intel Xeon server with 7.8~GB of memory and GCC 13.3, mostly while another run used the other core, so times are indicative only. The layered solver's solution of \bp{5}{4} ran with four threads on a Linux virtual machine with four cores and 3.9~GB of memory on an Apple-silicon Mac, with GCC 11.4, in runs of at most 140 seconds that resumed from its tables; a replication ran with two threads on the Xeon server. The solution under the printed rules and part of the larger samples of bot games (Sect.~\ref{sec:ladder}) ran on the same virtual machine. Forward searches had transposition tables of $2^{16}$ to $2^{26}$ entries; the outputs and the reproduction script record each run's settings.
+
+\section{Small Boards}\label{sec:small}
+
+\subsection{The Full Game}\label{sec:smallfull}
+
+\begin{table}[t]
+\caption{Exact solutions of the full game on small boards with $P$ pieces a player. \emph{Positions}: positions reachable from the start, symmetries merged; \emph{Share}: their share of the candidates. \emph{Draws}: the share of reachable positions that are draws. \emph{Value}: the start's value, with the length of the win in plies. \emph{First moves}: distinct first placements that win, lose and draw for the first player. \emph{Proof}: positions in a proof graph (Sect.~\ref{sec:method}). The last row is the layered solution of Sect.~\ref{sec:fivefour}; $^*$its proof graph breaks ties between equally fast wins by the layered solver's index order, under which the proofs of the three-piece wins on the $5\times5$ and $6\times6$ boards have \FFProofFiveThree{} and \FFProofSixThree{} positions.}\label{tab:small}
+\centering
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrrrlrr}
+\toprule
+Board & $P$ & Positions & Share & Draws & Value & First moves & Proof\\
+\midrule
+\csname @@input\endcsname tab_small
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:small} gives the exact value of seven small variants. With three pieces a player, the first player wins on the $5\times5$ board in 15 plies and on the $6\times6$ board in 11, the fewest that Lemma~\ref{lem:turns} allows. On both boards, two of the six distinct first placements win and four lose. A forward search from each first placement finds the winning ones in the center and diagonally next to a corner: on the $6\times6$ board a kitten on one of the four central squares wins in 11 plies and one on b2, or a square symmetric to it, in 13; on the $5\times5$ board the center wins in 15 and b2 in 17. On the $4\times4$ board with three and four pieces, and on the $3\times3$ board, neither player can force a win, and perfect play goes on forever. The proofs of the two wins are small: 33,506 and 90,018 positions, 5.7\% and 3.3\% of those reachable.
+
+The forward search proves the same two wins at the same depths, after finding none at smaller depths, in \FwdNodesFiveThree{} nodes on the $5\times5$ board and \FwdNodesSixThree{} on the $6\times6$ board; with the turn bound it needs \FwdBoundNodesFiveThree{} and \FwdBoundNodesSixThree{} nodes. On the $4\times4$ boards, which are draws, the bounded search finds no forced win to depth \FwdBoundDepthFourThree{} with three pieces and \FwdBoundDepthFourFour{} with four. With four pieces a player, the $5\times5$ and $6\times6$ variants have $\CandFiveFour$ and $\CandSixFour$ candidates, beyond the exhaustive solver's memory; the layered solver solves the first (Sect.~\ref{sec:fivefour}). Forward search shows that on the $5\times5$ board the first player cannot force a win within \FiveFourOdd{} plies, nor the second within \FiveFourEven, as the exact win in \FFPlies{} plies requires, and that on the $6\times6$ board neither can within \SixFourOdd{} and \SixFourEven{} plies. The turn bound saves less here than in the real game: at depth \FiveFourSaveDepth{} on the $5\times5$ board it cut the nodes by a factor of \FiveFourSave, which let the search go two plies deeper in about the same time.
+
+\begin{table}[t]
+\caption{Self-play of a greedy bot, which plays the move of best static evaluation with random noise, in 2,000 games per variant. \emph{Placements}: legal placements per turn, on average: empty squares times the kinds of piece in the mover's pool. \emph{Plies}: mean length of decided games; on the $4\times4$ board with four pieces, \GreedyFourFourCapped{} games reached the cap of 400 plies. \emph{Lines}: lines of three removed per game, each graduating up to three kittens. \emph{All pieces}: kittens graduated per game under the all-pieces rule. Both are averages over all games.}\label{tab:greedy}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Board & $P$ & Placements & Plies & Lines & All pieces\\
+\midrule
+\csname @@input\endcsname tab_greedy
+\bottomrule
+\end{tabular}
+\end{table}
+
+These variants play differently from the real game (Table~\ref{tab:greedy}). With three pieces a player, nearly every graduation comes through the all-pieces rule, which a player with three pieces on the board triggers unless they form a line. With eight pieces the greedy bot's kittens graduate through lines, and the all-pieces rule almost never applies. Bots that search use it more: in the \RecGames{} decided games of Sect.~\ref{sec:retreat} it removed \RecSingles{} single pieces, against \RecLines{} lines. The small variants' values therefore say little about \bp{6}{8}.
+
+\subsection{The Final Stage}\label{sec:stage}
+
+\begin{table}[t]
+\caption{Exact solutions of the final stage on small boards, every piece a cat, $P$ cats a player. \emph{Positions}: every candidate position of the stage, symmetries merged. \emph{Empty board}: the value for the player to move on the empty board, both pools full. \emph{First moves}: distinct first placements on the empty board that win, lose and draw for the player to move.}\label{tab:stage}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrlr}
+\toprule
+Board & $P$ & Positions & Draws & Empty board & First moves\\
+\midrule
+\csname @@input\endcsname tab_stage
+\bottomrule
+\end{tabular}
+\end{table}
+
+Once both players have graduated all their kittens, every piece is a cat and the rules simplify: no line is ever removed, since a line of cats wins, and the stage is closed. Table~\ref{tab:stage} solves it on small boards. Draws are common on the $4\times4$ board, \FourDrawMin\% to \FourDrawMax\% of positions, rare on the $5\times5$ board, none with three cats, 0.51\% with four and 2.3\% with five, and almost absent on the $6\times6$ board: none of 50,275 positions with three cats and 168 of 5,866,167 with four. From the empty board, the player to move wins with three and four cats on the $6\times6$ board, in 5 and 9 plies.
+
+\begin{table}[t]
+\caption{The final stage of \bp{6}{8}, sampled by the number $t$ of cats on the board, $\lfloor t/2\rfloor$ of the player to move's and $\lceil t/2\rceil$ of the opponent's: 12 positions for each total from 2 to 14 and one each for 0 and 1. Other splits are not sampled; at a total of 13, for instance, the player to move never has seven cats on the board. \emph{Win} and \emph{Loss}: positions with a forced win or loss for the player to move within 13 plies. \emph{Open}: positions with neither within the depth searched in full under a limit of 10 seconds or 2 million nodes; the last column gives the median of that depth and its range.}\label{tab:strata}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Cats on board & Samples & Win & Loss & Open & Depth searched\\
+\midrule
+\csname @@input\endcsname tab_strata
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final stage of \bp{6}{8} has $\StageFilt$ candidates (Proposition~\ref{prop:size}), about \StageGB~GB at two bits a position, more than our solver can hold, so we sampled it. Of \UniformN{} positions drawn uniformly over placements, forward search settled every one: in \UniformImmediate{} the player to move wins at once, since uniform sampling favors crowded boards, and the others are wins or losses within \UniformMaxDepth{} plies. In \UniformSeven{} of the samples the player to move has seven cats on the board, and all of these are immediate wins, as Proposition~\ref{prop:lastcat} requires. Sampling by the number of cats on the board (Table~\ref{tab:strata}) shows more of the stage: with eight or more cats on the board, \StrataHighSettled{} of \StrataHighN{} positions were settled, but with five or fewer only \StrataLowSettled{} of \StrataLowN, the others showing no forced win for either side within \StrataLowDepthMin{} to \StrataLowDepthMax{} plies. We calibrated the sampler on the $5\times5$ stages with four and five cats, whose exact values are known: with a horizon of 15 plies it left \SampFourOpen\% and \SampFiveOpen\% of \SampFourN{} positions unsettled, within sampling error of the \SampFourExp\% and \SampFiveExp\% of positions that the exact tables show to be draws or to need more than 15 plies. These shares count symmetry classes; a review found that weighting each class by its number of distinct images, as uniform sampling does, changes them by less than 0.02 percentage points, a check that we did not repeat.
+
+\subsection{Four Pieces on the $5\times5$ Board}\label{sec:fivefour}
+
+\begin{table}[t]
+\caption{The layered solution of \bp{5}{4}, by pair of layers in the order solved. \emph{Draws}: share of the pair's candidates. \emph{Longest}: longest distance to the end, in plies. \emph{Passes}: passes over the pair; positions left unresolved, draws above all, are evaluated again in every pass. \emph{Evaluations}: positions whose moves were generated, over all passes, per candidate. \emph{Seconds}: wall time with four threads. Evaluations and passes vary slightly between runs with several threads, since a thread can see values that another wrote in the same pass; values and distances do not.}\label{tab:fivefour}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Pair & Candidates & Draws & Longest & Passes & Evaluations & Seconds\\
+\midrule
+\csname @@input\endcsname tab_fivefour
+\bottomrule
+\end{tabular}
+\end{table}
+
+The layered solver of Sect.~\ref{sec:method} solved \bp{5}{4} strongly: it gives the value and distance to the end of every one of its \FFCand{} candidates, in \FFLayers{} layers and \FFPairs{} pairs (Table~\ref{tab:fivefour}). The first player wins in \FFPlies{} plies, and only by placing the first kitten in the center; each of the other five distinct first placements leads to a draw, and none loses (with the choice of the printed rules, all five lose; see Sect.~\ref{sec:printed}). Forward search had shown only that no win exists within \FiveFourOdd{} plies; the shortest win is more than twice as long. Of the candidates, \FFReachPct\% are reachable from the empty board, \FFReach{} positions, of which \FFReachDrawPct\% are draws. Counted at each of these positions and up to symmetry, play can go on to $\FFEdgesAll$ successors, $\FFEdges$ of them where the player to move cannot win at once and the rest where that player could but declines. The longest distance to the end of any candidate is \FFLongest{} plies. A proof graph of the first player's win has \FFProof{} positions, \FFProofPct\% of those reachable, \FFProofLoser{} of them with the loser to move. The package gives a line of optimal play, position by position, in which the winner wins as fast as possible and the loser resists as long as possible: in it every graduation, \FFPvKittenGrad{} in all, comes through the all-pieces rule, no line of three is ever removed, the loser once returns a cat rather than graduate a kitten, and the first player wins three plies after the second graduates its last kitten. The pair $\{4,4\}$, the final stage, gives exactly the numbers of Table~\ref{tab:stage}.
+
+Building the index took \FFBuild{} seconds, the solve \FFSolveMin{} minutes with four threads, the check pass \FFCheckMin{} minutes and the reachability pass \FFReachMin, \FFTotalMin{} minutes in all, in \FFRuns{} runs. The values took \FFValueMB~MB, the index \FFIndexMB~MB, for $\FFRaw$ raw ranks, and the marks of the reachability pass \FFMarkMB~MB. Over all passes the solver generated the moves of $\FFEvals$ positions, \FFEvalsPer{} per candidate, and looked up $\FFLookups$ successors, \FFLookupsPer{} per candidate or \FFLookupsPerPlacement{} per legal placement, about $\FFRate$ a second on each core. A pair needed \FFPassMin{} to \FFPassMax{} passes, the most for $\FFPassMaxPair$, which holds the empty board, and the largest pair, $\FFBigPair$ with \FFBigPairCand{} candidates, took \FFBigPairMin{} minutes. On this board the bounded forward search of Sect.~\ref{sec:smallfull} completed depth \FFFwdDeep{} in \FFFwdDeepMin{} minutes. If its cost kept growing by the factor of about \FFFwdGrowth{} per ply that it showed from depth \FFFwdFrom{} to \FFFwdTo, the iteration showing that no win exists within \FFFwdShorter{} plies would need some $\FFFwdNodes$ nodes, about \FFFwdYears{} years on one core; for this variant, retrograde analysis over every candidate was by far the cheaper route.
+
+\subsection{The Printed Rules}\label{sec:printed}
+
+\begin{table}[t]
+\caption{The small variants with the line first and with the choice that the printed rules allow. \emph{Both}: positions reachable from the start either way, symmetries merged; no position is reachable with the line first alone. \emph{Choice only}: positions reachable only with the choice. \emph{Other result}: positions of the first group whose result differs, and their share. \emph{Other length}: the share with the same result at another distance from the end.}\label{tab:printed}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Board & $P$ & Both & Choice only & \multicolumn{2}{r}{Other result} & Other length\\
+\midrule
+\csname @@input\endcsname tab_printed
+\bottomrule
+\end{tabular}
+\end{table}
+
+We solved all seven variants again with the choice that the printed rules give a player who has both a line of three and all $P$ pieces on the board (Sect.~\ref{sec:rules}). Who wins does not depend on it: the same variants are draws, and the first player wins the others in the same number of plies as in Table~\ref{tab:small}. On the first six, every first placement keeps its value too. On \bp{5}{4} the center still wins in \FFPlies{} plies, but after each of the other five placements, which draw with the line first, the second player now wins, in \PrintedSecondPlies{} more plies. The choice makes a wrong opening costlier, not the right one worth less.
+
+Inside the variants the difference is small (Table~\ref{tab:printed}). With three pieces a player, \PrintedThreeMin\% to \PrintedThreeMax\% of the positions reachable both ways have another result; with four, \PrintedFourFour\% on the $4\times4$ board and \PrintedFiveFour\% on the $5\times5$ board. The changes go both ways: on \bp{5}{4}, \PrintedLossWin{} losses for the player to move become wins, and \PrintedWinLoss{} wins become losses. With three pieces a player, a line is all that the player has, so the choice is only whether to remove one piece of it or all three. With more pieces the player can keep the line whole and take back another, and small boards may understate what that is worth in the real game (Sect.~\ref{sec:printedplay}).
+
+\section{The Full Game}\label{sec:full}
+
+\subsection{Search from the Opening}\label{sec:opening}
+
+\begin{table}[t]
+\caption{Nodes searched from the opening of \bp{6}{8} to show that no forced win exists within $d$ plies: for the first player at odd $d$, for the second at even $d$. Alpha-beta and bounded counts are for the iteration at depth $d$ of iterative deepening; \emph{random} is the refined search with the defender's moves in random order; df-pn is run once at each depth, with default settings. A dash: not run, or not finished.}\label{tab:opening}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & Alpha-beta & Bounded & Refined & Random & df-pn\\
+\midrule
+\csname @@input\endcsname tab_opening
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither player can force a win within \DeepestNoWin{} plies of the opening; a reviewer's own search confirms this (Sect.~\ref{sec:verification}). Table~\ref{tab:opening} and Fig.~\ref{fig:growth} give the cost of showing it at each depth. By Lemma~\ref{lem:turns} no win is possible before ply 11, and the bounded search needs a single node at every depth to 10, where the searches without the bound spend tens of thousands of nodes at depth 9 alone. From depth 9 to 15 the cost of those searches grew by a factor of \GrowthProto{} per ply for alpha-beta and \GrowthSharp{} for the refined version (\GrowthProtoEven{} and \GrowthSharpEven{} at even depths, from 8 to 14). With the bound, alpha-beta's iteration at depth 15 needs \BoundFifteen{} nodes, \BoundSpeedFifteen{} times fewer than without it, and its iteration at depth 16 needs \BoundSpeedSixteen{} times fewer than the refined search's: the bound goes on pruning inside the tree at depths where it no longer settles the root. Its cost grew by a geometric average of \GrowthBound{} per ply over the odd depths \GrowthBoundFrom{} to \BoundDeepestOdd{} and \GrowthBoundEven{} over the even depths \GrowthBoundEvenFrom{} to \BoundDeepestEven, and its iteration at depth \BoundDeepestOdd{} took \BoundDeepNodes{} nodes and \BoundDeepTime{} minutes. Each average spans only two steps, and growth at greater depths is unknown. We stopped the iteration at depth 19 after about 23 minutes.
+
+When no forced win exists, every move of the attacker must be refuted, and the defender needs one refutation of each. In the refined search, and with the defender's moves in random order, the first defender move tried was a refutation at \RefuteFirstBoth\% or more of the defender's cutoffs at every depth, yet in random order the cost grew by \GrowthRand{} per ply from depth 9 to 11. How often a reply suffices says little about the work needed to prove that it does, and the order of moves can change that work greatly: in the bounded search, clearing the defender's history scores just before the iteration at depth 14 changed its cost from \OrderBase{} nodes to \OrderClear, while exchanging the scores of two pairs of squares raised it to \OrderSwap, \OrderRatio{} times as many. Whether some ordering would lower the growth itself, we do not know.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure2.pdf}
+\caption{The cost of showing that the first player cannot force a win within $d$ plies of the opening of \bp{6}{8}, at odd depths, for the searchers of Table~\ref{tab:opening}. By Lemma~\ref{lem:turns} no win is possible before ply 11 (shaded), and the bounded search needs one node there. The open diamond: df-pn did not finish depth 11 within 300 seconds.}\label{fig:growth}
+\end{figure}
+
+\subsection{Proof-Number Search}\label{sec:dfpn}
+
+Proof-number search is often the stronger method for proving wins~\cite{Allis1994pns}, so we tried df-pn as well. On the solved small variants it agrees with the exhaustive solver: it proves the first player's win in \DfpnDepthFiveThree{} plies on the $5\times5$ board with three pieces, in \DfpnFiveThree{} nodes, and in \DfpnDepthSixThree{} plies on the $6\times6$ board, in \DfpnSixThree{} nodes, and finds none at the two depths below. From the opening of \bp{6}{8}, however, it needed \DfpnRatioMin{} to \DfpnRatioMax{} times as many nodes as the refined alpha-beta search at depths 7 to 10 (Table~\ref{tab:opening}), its cost grew by a factor of \GrowthDfpnEven{} to \GrowthDfpnOdd{} per ply, and it did not finish depth 11 within 300 seconds and \DfpnElevenNodes{} nodes. Eight other settings, with $\varepsilon$ from 0 to 1, other initial numbers or initial numbers from the evaluation's ranking, changed its counts at depths 9 and 10 by a factor of at most \DfpnSettingsSpread, and the best still needed \DfpnBestNineRatio{} times as many nodes as the refined alpha-beta search at depth 9. On \PcN{} positions from the end of \PcGames{} bot games of Sect.~\ref{sec:retreat}, with forced wins in 7 to 10 plies, df-pn at the proof's depth needed fewer nodes than alpha-beta's whole iterative deepening in \PcBetter{} cases, by factors of \PcBetterMin{} to \PcBetterMax, and more in \PcWorse, by factors of \PcWorseMin{} to over \PcWorseMax, \PcTimeouts{} of them not finishing within 60 seconds. These comparisons are of our implementations, not of the algorithms: the two count nodes differently, since df-pn deduplicates children and reuses its table in its own way, and the late positions were chosen because alpha-beta had proved them. Near the opening, where no forced win exists for the proof numbers to steer toward, our df-pn spreads its effort over positions that alpha-beta, guided by its move ordering, does not visit.
+
+\subsection{Balance Between the Seats}\label{sec:ladder}
+
+\begin{table}[t]
+\caption{Self-play of alpha-beta bots of depths 1 to 4 on \bp{6}{8}, the first two plies random. \emph{First share}: the first player's share of decided games, with its 95\% Wilson interval. \emph{Plies}: mean length of decided games, not recorded for the larger samples. Depth 4 combines runs of 200 and 60 games.}\label{tab:ladder}
+\centering
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Depth & Games & First wins & Second wins & Loops & First share & Interval & Plies\\
+\midrule
+\csname @@input\endcsname tab_ladder
+\csname @@input\endcsname tab_seats
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each bot beats the one a depth below it decisively: depth 2 beat depth 1 by \MatchTwoOne{} in 400 games, depth 3 beat depth 2 by \MatchThreeTwo{} in 300, and depth 4 beat depth 3 by \MatchFourThree{} in 60; the other games of the first two matches ended in loops. In our first runs of self-play (Table~\ref{tab:ladder}) the first player's share of decided games lies between \ShareMin\% and \ShareMax\%, and every interval includes one half. Samples of that size cannot show a small advantage. In \SeatGamesTwo{} more games at depth 2 and \SeatGamesThree{} at depth 3 the first player won \SeatLineTwo\% and \SeatLineThree\% of the decided games, and neither interval includes one half: between these bots, from these random openings, the first seat is worth a little. Whether stronger play changes that we do not know, since the interval at depth 4, \WilsonFour, is wide.
+
+With the choice of the printed rules the shares are \SeatChoiceTwo\% and \SeatChoiceThree\%. Whether the choice itself moves the balance these games do not settle. At depth 2 we did not detect a difference. At depth 3 the share is \SeatGapThree{} points higher with the choice, with a standard error of \SeatGapThreeErr. But a smaller sample had suggested as much beforehand, and we fixed the number of games only after seeing the first \SeatFirstGames{} under each rule set; the \SeatLaterGames{} after those give \SeatLaterGap{} points, with a nominal 95\% interval from $\SeatLaterLow$ to \SeatLaterHigh, or from \SeatPairedLow{} to \SeatPairedHigh{} if the batches of games are paired by seed. And version~1.5, which gave \SeatOldGap{} points in all, had left out four seeds whose games ran into a time limit. Played again, \SeatOmitGames{} games under each rule set, these went the other way, \SeatOmitLine\% with the line first and \SeatOmitChoice\% with the choice. All shares leave out loops; counting each as half a win changes none by more than \SeatHalfLoops{} points.
+
+A bot that a reviewer wrote (Sect.~\ref{sec:verification}), with an evaluation of its own, played one game from each of the 1,260 ordered pairs of distinct first placements; at depth 3 the first player won 55.3\% of the decided games with the line first and 55.1\% with the choice. That again favors the first seat; so few games could not show a small effect of the choice. The author of AlphaBoop reports that its network gives the first player 60\% at the start~\cite{AlphaBoop}. Richoux's combined program, though, won 93 of 100 games against itself as the second player, which he attributes to its heuristic rather than to the game~\cite{Richoux2024}. How the strength of these programs compares with our bots' is unmeasured.
+
+\subsection{Loops}\label{sec:loops}
+
+Loops ended \LoopShareOne\% of games at depth 1 and \LoopShareMin\% to \LoopShareMax\% at depths 2 to 4 (Table~\ref{tab:ladder}). In a further \LoopRunGames{} games at depth 2, \LoopsN{} ended in loops, all before the final stage and none with either player at eight cats. In \LoopsLowCats{} of them (\LoopsLowCatsPct\%) the player with fewer cats had at most three, and in \LoopsNoCats{} neither player had any. The third occurrence of the position came at ply \LoopsMedianPly{} in the median, and between plies \LoopsMinPly{} and \LoopsMaxPly. Legal cycles can also occur in the final stage, even where a player has a forced win. In game 8 of Sect.~\ref{sec:retreat}, after ply 53, with both players at eight cats, the second player could place a cat on b6, pushing the first player's cat on a5 off the board, and the first player could answer with a cat on a5, pushing the cat on b6 off in turn; the board, the pools and the player to move would then be exactly as before. Yet the second player had a forced win in five plies there, and after the cat on b6 the first player faced a forced loss within eight. Repetition in bot play shows nothing about a draw.
+
+To see whether loop positions hide forced results, we took \LoopPosRecords{} loops logged in an earlier batch of depth-2 games, whose seed we did not record, at \LoopPosDistinct{} distinct positions, 40 up to symmetry; the package keeps them as input. A forward search of about ten seconds a position found a forced win for the player to move at \LoopQuickWin{} of them and a forced loss at \LoopQuickLoss; 190 seconds more for each of the rest settled \LoopDeepWin{} more, both wins in \LoopDeepWinDepth{} plies. At the other \LoopOpen, neither player can force a win within the depth searched in full, \LoopOpenDepthMin{} to \LoopOpenDepthMax{} plies, \LoopOpenDepthMedian{} in the median.
+
+\subsection{Short Forced Wins in Bot Games}\label{sec:retreat}
+
+Of 80 self-play games at depth 3, \RecGames{} were decided. The decisive ply came late: in the median game the winner and the loser each had \RecWinnerCats{} cats by then, and in \RecBothSix{} of the \RecGames{} games both had at least six. By Lemma~\ref{lem:cats}, these are also the games in which both players ever reached six cats; they did so at ply \RecSixPly{} in the median, the median game lasted \RecMedianLength{} plies, and \RecFinalStage{} games reached the final stage.
+
+For the first \BackGames{} of these games, the backward search, with 20 seconds a position and at most six plies more than the game took from there, proved the eventual winner's forced win at every position of a final run of \BackOnsetMin{} to \BackOnsetMax{} plies, \BackOnsetMedian{} in the median; the run ended during the last game. The search goes on past a position that it fails to prove until two fail in a row, and the furthest position it proved lay \BackFarMin{} to \BackFarMax{} plies from the end, \BackFarMedian{} in the median. In game 6, for instance, the final run is 5 plies long, the search ran out of time at 6 plies from the end, and it proved a win in 7 plies at 15. Of the \BackFailN{} positions it failed to prove, \BackFailBudget{} hit its time or node limit. The cost of a proof grows steeply with its depth: proofs of depth 7 took \ProofSeven{} nodes in the median, of depth 9 \ProofNine, and of depth 10 \ProofTen. These figures describe this search and its limits, not when a position became won; rerun on a less loaded machine, the first three games gave one more proof.
+
+A scan answers that question for short wins. We classified all \ScanPositions{} positions of the \ScanGames{} decided games by forward search to five plies. Every game ends with a final run of positions won in 5, 4, 3, 2 and 1 plies. Elsewhere, \MissedChances{} positions in \MissedChanceGames{} games (\MissedChanceShare\%) had a shortest forced win of five plies, and at each the bot's move gave it up: the next position had no forced win for either side within five plies. Eventual winners let \MissedWinnerN{} of these chances slip, in \MissedWinnerGames{} games, and eventual losers \MissedLoserN, in \MissedLoserGames; the earliest came \MissedFar{} plies before the end of game \MissedFarGame, after ply \MissedFarPly{} of \MissedFarLength{} (Fig.~\ref{fig:missed}), and in game \LoserMostGame{} the eventual loser had one at \LoserMostCount{} of its turns in a row. Searched to eight plies, the positions after these moves show that \AfterKept{} of the moves kept a forced win, two plies longer in \AfterSix{} cases and four in \AfterEight; one handed the opponent a forced win; and after the other \AfterOpen{} neither player can force a win within eight plies. Searched to ten plies, \TenSettled{} of those \AfterOpen{} were settled: in \TenWins{} the player who missed the win in five still wins, in ten plies from the new position, and in one the opponent now has a forced win in nine. In all, at least \TenKept{} of the \MissedChances{} moves kept a forced win, at least \TenReversed{} handed the opponent one, and \TenOpen{} remain open at ten plies. A missed short win is thus often only a delay. Game 8 shows such a reversal: with eight plies left, the first player could force a win in five plies only with a cat on b2, but the bot placed a kitten on a3, completing a line that gave it its last two cats and took the game into the final stage, after which the second player had a forced win in seven plies, beginning only with a cat on d4, which it played. Game 27 shows another: after ply 52 of 62, the first player could force a win in five plies only with a cat on b5, but the bot placed a cat on b2, after which the second player had a forced win in nine plies, beginning only with a cat on b3, which it played. A bot of depth 3 sees wins that end within four plies, not a win in five. The length of a bot game therefore says little about how deep a forced win lies.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \newcommand{\bed}[1]{%
+    \draw[step=1,gray!60,shift={(#1,0)}] (0,0) grid (6,6);
+    \draw[thick,shift={(#1,0)}] (0,0) rectangle (6,6);
+    \foreach \l [count=\i] in {a,b,c,d,e,f} \node[font=\tiny] at (#1+\i-0.5,-0.4) {\l};
+    \foreach \i in {1,...,6} \node[font=\tiny] at (#1-0.4,\i-0.5) {\i};}
+  % square (column 1..6 = a..f, rank 1..6)
+  \newcommand{\kit}[4]{\filldraw[draw=black,fill=#4] (#1+#2-0.5,#3-0.5) circle (0.2);}
+  \newcommand{\cat}[4]{\filldraw[draw=black,fill=#4] (#1+#2-0.5,#3-0.5) circle (0.36);}
+  \newcommand{\ring}[3]{\draw[dashed,thick] (#1+#2-0.5,#3-0.5) circle (0.36);}
+  % after ply 33: dark (to move) kittens a6 b6, cat d2; light kittens f6 b4 d4 f3 b2
+  \bed{0}
+  \kit{0}{1}{6}{gray}\kit{0}{2}{6}{gray}\cat{0}{4}{2}{gray}
+  \kit{0}{6}{6}{white}\kit{0}{2}{4}{white}\kit{0}{4}{4}{white}\kit{0}{6}{3}{white}\kit{0}{2}{2}{white}
+  \ring{0}{2}{3}
+  \node[font=\scriptsize] at (3,-1.2) {after ply 33, dark to move};
+  % after cat b3, kitten c6, cat a3: dark kittens a6 b6, cats a3 c3 d2; light kittens c6 f6 a5 d4 f3 b1
+  \bed{9}
+  \kit{9}{1}{6}{gray}\kit{9}{2}{6}{gray}\cat{9}{1}{3}{gray}\cat{9}{3}{3}{gray}\cat{9}{4}{2}{gray}
+  \kit{9}{3}{6}{white}\kit{9}{6}{6}{white}\kit{9}{1}{5}{white}\kit{9}{4}{4}{white}\kit{9}{6}{3}{white}\kit{9}{2}{1}{white}
+  \ring{9}{2}{4}\ring{9}{5}{1}
+  \draw[gray,thin,dashed] (9+1.5,3.5) -- (9+4.5,0.5);
+  \node[font=\scriptsize] at (12,-1.2) {three plies later};
+\end{tikzpicture}
+\caption{A forced win missed by a bot: game \MissedFarGame{} of the depth-3 records. Left: after ply 33, dark, the eventual winner, is to move and wins in five plies with a cat on the ringed square, b3, or on c2; light has no cats, and kittens cannot move cats. The bot played a kitten on c2 and won only at ply \MissedFarLength. Right: after the cat on b3, light's reply of a kitten on c6 and a cat on a3, which pushes the cat on b3 to c3, dark threatens to complete the diagonal through c3 and d2 at either end, b4 or e1, and light can block only one. Against 23 of light's 27 replies to the cat on b3, a cat on a3 keeps the win; against a kitten on a3, c3, e1 or e5, a cat on a4 does.}\label{fig:missed}
+\end{figure}
+
+\subsection{The Printed Rules in Play}\label{sec:printedplay}
+
+With the choice, too, neither player can force a win within \DeepestNoWin{} plies of the opening: it cannot arise before ply 15, when a player's eighth piece can first come down, and the bounded search visits exactly as many nodes at every depth as with the line first. Later in the game the case is common. In the \RecGames{} recorded games, played with the line first, \GapTurns{} of the \GapTurnsOf{} turns that did not win ended with a line of three and all eight of the player's pieces on the board, in \GapGames{} of the games. In 1,000 other games between bots of depth 3 under each set of rules it arose in \GapLineGames{} of \GapLineDecided{} decided games with the line first, and in \GapChoiceGames{} of \GapChoiceDecided{} with the choice; in 2,000 games of the greedy bot it arose in only \GapGreedyGames. With the choice, the depth-3 bots took back a single piece on \GapChoiceSingle{} of \GapChoiceTurns{} such turns. That does not always keep the line, since the piece can be one of its three: on \GapChoiceKept{} of these turns a line stayed on the board. Figure~\ref{fig:keep} shows why a player may prefer to take back one piece: a piece of the line can be in the opponent's way.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \newcommand{\bed}[1]{%
+    \draw[step=1,gray!60,shift={(#1,0)}] (0,0) grid (6,6);
+    \draw[thick,shift={(#1,0)}] (0,0) rectangle (6,6);
+    \foreach \l [count=\i] in {a,b,c,d,e,f} \node[font=\tiny] at (#1+\i-0.5,-0.4) {\l};
+    \foreach \i in {1,...,6} \node[font=\tiny] at (#1-0.4,\i-0.5) {\i};}
+  % square (column 1..6 = a..f, rank 1..6)
+  \newcommand{\kit}[4]{\filldraw[draw=black,fill=#4] (#1+#2-0.5,#3-0.5) circle (0.2);}
+  \newcommand{\cat}[4]{\filldraw[draw=black,fill=#4] (#1+#2-0.5,#3-0.5) circle (0.36);}
+  \newcommand{\ring}[3]{\draw[dashed,thick] (#1+#2-0.5,#3-0.5) circle (0.36);}
+  % after ply 40 of game 77: dark (to move) cats c6 c4 f4 a2 f2 e1, kitten c1; light cats f6 e2 d1
+  \bed{0}
+  \draw[gray,thin,dashed] (3.5,0.5) -- (5.5,2.5);
+  \cat{0}{3}{6}{gray}\cat{0}{3}{4}{gray}\cat{0}{6}{4}{gray}\cat{0}{1}{2}{gray}\cat{0}{6}{2}{gray}\cat{0}{5}{1}{gray}
+  \kit{0}{3}{1}{gray}
+  \cat{0}{6}{6}{white}\cat{0}{5}{2}{white}\cat{0}{4}{1}{white}
+  \ring{0}{6}{3}
+  \node[font=\scriptsize] at (3,-1.2) {after ply 40, dark to move};
+  % a kitten on f3, and the cat on c6 back in the pool
+  \bed{9}
+  \cat{9}{3}{4}{gray}\cat{9}{6}{4}{gray}\cat{9}{1}{2}{gray}\cat{9}{6}{2}{gray}\cat{9}{5}{1}{gray}
+  \kit{9}{3}{1}{gray}\kit{9}{6}{3}{gray}
+  \cat{9}{6}{6}{white}\cat{9}{5}{2}{white}\cat{9}{4}{1}{white}
+  \node[font=\scriptsize] at (12,-1.2) {one ply later, with the choice};
+\end{tikzpicture}
+\caption{A piece worth keeping: game 77 of the depth-3 records, two plies before its end. Left: light threatens a cat on the ringed square, f3, in a row with its cats on e2 and d1. Only a dark kitten there prevents it, but that kitten completes the line f2, f3, f4 and puts dark's eighth piece on the board. With the line first, dark must remove the line, and light wins on f3; every other turn of dark's loses at once too. Right: with the choice, dark takes back another piece, here the cat on c6, and the kitten stays on f3; neither player can then force a win within seven plies. The same holds if dark takes back any of five other pieces, two of them from the line; if it takes back the cat on c4 light wins in seven plies, and if it takes back the kitten light wins at once.}\label{fig:keep}
+\end{figure}
+
+Searched again to five plies with the choice, \ScanDiffer{} of the \ScanPositions{} recorded positions, in \ScanDifferGames{} games, get another verdict. Two of the \MissedChances{} missed wins are among them: one is a win in three plies with the choice, the other no longer a win in five. None of this tells who wins the real game either way, but two players had better settle the point before they start, and a program for boop should say which rule it plays.
+
+\section{What a Solution Would Cost}\label{sec:cost}
+
+This section sets out scenarios, not predictions: the quantities that decide the cost of either route are unknown.
+
+\paragraph{Weak solution by forward search.} A forward search proves a win only to the depth of that win, which we do not know. Our bots' games last 43 to 58 plies on average (Tables~\ref{tab:greedy} and~\ref{tab:ladder}), but Sect.~\ref{sec:retreat} shows that this length is a poor guide, since forced wins arise and are missed long before the end. Table~\ref{tab:scenarios} gives the cost of a single iteration at depth 25 or 31 if the bounded search's cost kept growing from its iteration at depth \BoundDeepestOdd{} by a factor of 3, 4 or 5 per ply, at its speed of about $\BoundRate$ nodes per second on one core. The cost ranges from weeks to tens of thousands of core-years; a better-engineered searcher might be ten or a hundred times faster, and better pruning might lower the growth itself.
+
+\begin{table}[t]
+\caption{Scenarios for forward search: nodes, and core-years at $\BoundRate$ nodes per second, of one iteration at depth 25 or 31, if the cost grew by the given factor per ply from the bounded search's iteration at depth \BoundDeepestOdd{} (\BoundDeepNodes{} nodes). Illustrations, not confidence intervals.}\label{tab:scenarios}
+\centering
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{2}{c}{Depth 25} & \multicolumn{2}{c}{Depth 31}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Growth per ply & Nodes & Core-years & Nodes & Core-years\\
+\midrule
+3 & $\ScenThreeTwentyFive$ & \ScenThreeTwentyFiveYears & $\ScenThreeThirtyOne$ & \ScenThreeThirtyOneYears\\
+4 & $\ScenFourTwentyFive$ & \ScenFourTwentyFiveYears & $\ScenFourThirtyOne$ & \ScenFourThirtyOneYears\\
+5 & $\ScenFiveTwentyFive$ & \ScenFiveTwentyFiveYears & $\ScenFiveThirtyOne$ & \ScenFiveThirtyOneYears\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If boop is a draw, as the $4\times4$ variants are, a depth-bounded search could show it only with a horizon so long that any forced win would have to fit within it, which for a game of $10^{17}$ positions is no practical bound. In practice a draw needs a fixed-point computation over the positions from which neither player can force the game to end, by retrograde analysis or by a proof-number search that handles repetitions~\cite{Kishimoto2004}. The $4\times4$ variants are draws and the final stages we solved contain draws, so a draw is a real possibility; the loops that end \LoopShareMin\% to \LoopShareMax\% of bot games at depths 2 to 4 are no evidence either way (Sect.~\ref{sec:loops}).
+
+\paragraph{Strong solution by retrograde analysis.} Lemma~\ref{lem:cats} lets the \LayerPairs{} pairs of layers be solved one at a time, each to a fixed point. The candidates number $\CandFilt$, about \PentagoRatio{} times the $3.0\times10^{15}$ positions of Pentago~\cite{Irving2014}, though a count of positions does not measure work: each position of Pentago is evaluated once, from the values of the next number of stones, while a pair of boop needs a fixed-point computation, by repeated passes over the pair or by a queue of positions with counts of their unresolved successors, which needs random access to the pair's values. A dense table of two-bit values would take \LayerPairPB~PB for the largest pair and \AllPB~PB for all pairs; this is a cost of representation, which compression, partitioning and leaving out easy positions could lower and working memory would add to. The candidates have \MeanPlacements{} legal placements on average, $\PlacementsTotal$ in all; a placement can have several successors, by the choice of line or of piece to remove, and different placements can lead to the same position. The solution of \bp{5}{4} (Sect.~\ref{sec:fivefour}) measures the rest on a small scale: over all its passes it looked up \FFLookupsPerPlacement{} successors per legal placement, at about $\FFRate$ lookups per core-second. At those rates the candidates of \bp{6}{8} would need some $\FullLookups$ lookups, about $\FullCoreYears$ core-years. This is a scenario, not an estimate with error bars: it scales the core-seconds of one small solution by the ratio of legal placements. The real game's distances may be longer, which needs more passes, and lookups in tables far larger than any machine's memory are much slower than in the \FFValueMB~MB table of \bp{5}{4}; twice the passes at a tenth of the speed would take twenty times as long. Partitioning, compression and a queue of predecessors in place of repeated passes could lower the count. Nor could our solver run it as it stands, on any machine: it stores distances in 16 bits, not values in two, and its index takes at most six pieces a player. The final stage alone has $\StageFilt$ candidates, \StageGB~GB as a dense table of two-bit values; whether one machine could solve it depends less on the values than on indexing, memory traffic, the generation of predecessors and intermediate data. Recognizing at once the \SevenShare\% of its candidates that Proposition~\ref{prop:lastcat} settles would leave \SevenRestGB~GB of two-bit values for the rest, though it would not make the rest quicker to solve. The pairs in which both players have at least seven cats hold $\BothSeven$ candidates, \BothSevenTB~TB as such a table.
+
+\paragraph{Which route.} A node of a forward search, a stored position and a successor of retrograde analysis have different costs, so these numbers do not rank the routes. The scale of retrograde analysis can be estimated now, at least in order of magnitude: some $10^{17}$ positions, petabytes of values and, at the passes that \bp{5}{4} needed, some $10^{20}$ successor lookups. The cost of forward search cannot be estimated even so, since it depends on a depth that is unknown and on a growth that we have measured only to depth \BoundDeepestOdd. On \bp{5}{4} the two routes are not close: the layered solver settled the game in \FFSolveMin{} minutes, while forward search reached \FFFwdDeep{} plies of a win that takes \FFPlies{} (Sect.~\ref{sec:fivefour}). That variant also shows that a short game can hide a deep win: on it the greedy bot's games end after \GreedyFiveFourPlies{} plies on average (Table~\ref{tab:greedy}), while the forced win takes \FFPlies. Hybrids, with databases of the late pairs and forward search above them, as for checkers~\cite{Schaeffer2007}, may beat both. The most informative next step is \bp{6}{4}, with $\CandSixFour$ candidates: at the rates of \bp{5}{4}, some $\SixFourLookups$ lookups, about \SixFourCoreHours{} core-hours, \SixFourGB~GB of values and index and \SixFourMarkGB~GB more to mark the reachable positions, more memory than our virtual machine has. Its solution would test this scaling, and show how the passes, the share of draws and the reachable share change with the board, at the board size of the real game.
+
+\section{Verification}\label{sec:verification}
+
+\paragraph{Independent rules.} A separate Python program implements the rules from scratch; where the C engine moves the neighbors of a new piece one direction at a time, the Python program moves them all at once. On \CrossPositions{} positions of \CrossVariants{} variants, from \bp{3}{3} to \bp{6}{8}, it gives the same immediate wins and the same sets of successors as the engine, \CrossSuccessors{} successors in all. Of these positions, \CrossPlayout{} were reached by random playouts and \CrossRandom{} are random placements of pieces, reachable or not. A retrograde solver written on top of the Python program solves \bp{3}{3}, \bp{3}{4} and \bp{4}{3} anew and gets the same numbers of positions, wins, losses and draws, and the same values, as the C solver.
+
+\paragraph{Internal checks.} Every exhaustive solution passed the check of every label against its successors' labels. The forward search, with and without the turn bound, finds the wins of \bp{5}{3} and \bp{6}{3} at exactly the depths that retrograde analysis gives, and none at smaller depths; df-pn agrees at the depths it was run. The exact counts of Proposition~\ref{prop:size} reproduce the sizes of the eleven small final stages that the solver enumerated. The sampler's unsettled shares on the $5\times5$ final stages match the exact tables (Sect.~\ref{sec:stage}).
+
+\paragraph{The layered solution.} The layered solver shares the move generator with the exhaustive solver, not its enumeration, table or retrograde pass. On the six small variants that the exhaustive solver solved it gives exactly the same numbers: reachable positions, their successors, wins, losses and draws, the start's value and length, the first moves' values and both histograms of distances, and the same for the final stages of the four of them that Table~\ref{tab:stage} lists; its counts of candidates equal the Burnside counts of Proposition~\ref{prop:size}. On \bp{5}{4}, the check pass found all \FFCand{} values and distances consistent with their successors. By induction on the distance this proves the table exact: every position labeled a win or loss in $d$ plies is one, every win or loss is so labeled, and from the rest each player can avoid losing for ever. The proof takes for granted that the pass went through every candidate and read one finished table, that the index gives each candidate an entry of its own and leads from a successor to the entry of its canonical image, and that the move generator and the test for a win are right. The solver counts the candidates that it checks, which must be as many as Proposition~\ref{prop:size} gives, and looks each of them up as it looks up successors. The pass says nothing about the numbers of reachable positions and successors or the size of the proof graph. A forward search of \FFFwdN{} random candidates, 40 from each layer, to 7 or 9 plies found a forced result at \FFFwdFound, each at exactly the table's distance, and found none, within its depth or its budget, at the others, all of which the table puts deeper or calls draws. A replication on the Xeon server, with two threads in one run and code built by another compiler for another processor, gave the same tables of values: all 25 checksums, of which we recorded the first 64 bits, agree. A solution of \bp{5}{3} that stopped and resumed 71 times gave the same values, distances and statistics as one uninterrupted run.
+
+\paragraph{An independent solution.} The fourth review began blind. Before opening the paper or the package, the reviewer, an AI system called Astra, read the published rules and wrote its own notes on them; told which two readings and which conventions we meant, it then wrote a solver in C++. That solver indexes each player's pieces separately, works outward from the finished games instead of sweeping over a pair, and treats both readings in one run. We read it and found none of our code in it. We compiled it, ran it on our server and had it write its values of \bp{5}{4} in the order of our index. All 50 tables, 25 for the line first and 25 for the choice, are identical to ours, byte for byte. The value and the distance of every candidate therefore come from two programs written apart. Its counts of reachable positions, its histograms of distances and the size of its proof graph agree with ours too, as do its 1,152 answers to 576 questions about moves, wins and values under both readings that we had set with the answers sealed.
+
+\paragraph{A second engine.} For version~1.5 we wrote a second engine in C, apart from the first: its boards are arrays, not bit masks, and its solver sweeps over all positions once for every length of win instead of working backwards. The two agree on all \SecondValues{} values of \SecondSolutions{} complete solutions: the six variants of the exhaustive solver, with the line first and with the choice, and the eleven final stages of Table~\ref{tab:stage}. The second engine's forward search classified again every position of the real game that this paper classifies one by one, \BenchReal{} up to symmetry: those of the recorded games, those after the missed wins and in loops, and the samples of the final stage. It confirms all forced results, \SecondSettled{} with the line first and \SecondSettledChoice{} with the choice, up to \SecondDeepest{} plies deep, and finds none at the other positions, which it searched to at most eight plies. The solution of \bp{5}{4} is too large for its solver. Instead we wrote out complete strategies from the layered solver's tables, a move for every position that can arise, and had the second engine try every reply: eight strategies of \StratMin{} to \StratMax{} million positions. With the line first and with the choice, they prove the win in \FFPlies{} plies, that no win is faster, and the values of the five other openings: draws with the line first, and with the choice wins for the second player in \PrintedSecondPlies{} plies and no fewer, counted from the reply.
+
+\paragraph{Certificates.} The results on the six smaller boards come with proofs that need trust in none of our solvers. Each is a text file with one player's move for every position that can arise; a separate Python program follows it from the empty board and tries every reply. For a draw there is a strategy for each player that never loses; for a win, a strategy that wins within the stated number of plies, and one with which the loser is not beaten sooner. The \CertFiles{} files, the largest with \CertMost{} moves, check in about a minute. All but two, the proofs that Table~\ref{tab:small} counts, hold with the line first and with the choice at once, since the player who has the strategy never uses the choice and the opponent always may. What has to be trusted is that program: its statement of the rules, 72 lines of Python, and the lines that read a file and follow it.
+
+\paragraph{A benchmark.} For testing other programs, the package holds one documented file of \BenchRows{} positions under both readings of the rules: exact values for \BenchExact{} positions of the small variants, among them positions that the two readings value differently, and for the real game the \BenchReal{} positions above and the empty board, each with its forced result or the depth within which neither player can force a win. Both readings are searched equally deep; they give different values at \BenchDiffer{} of the \BenchReal{} positions.
+
+\paragraph{Independent reviews.} Astra, another AI system, has reviewed versions~1.0, 1.1, 1.2 and~1.5, with programs of its own. These are computational replications by an AI system, neither a human review nor a machine-checked proof. The first three reviews confirmed with the line first, and the fourth again and with the choice, the wins of \bp{5}{3} and \bp{6}{3}, the absence of forced wins within 18 plies of the opening, the classification of all \ScanPositions{} positions of the recorded games, the loop positions and the samples of the final stages at the depths reported. They led to the exact count of Proposition~\ref{prop:size}, the turn bound, Proposition~\ref{prop:lastcat}, the count of missed wins with its follow-ups, and the examples of games 8 and 27.
+
+The fourth review confirmed all game values, the counts of candidates, all certificates and strategies and every value in the benchmark, and found these faults in version~1.5. The second engine's checker accepted an empty file as proof that a win takes more than 255 plies, because a number overflowed. The layered solver could present tables made for one reading of the rules as those of the other, if it was run for both in the same folder, and it carried on after a failed check. We had counted every turn on which a bot took back a single piece as one that kept its line. We had given the successors of positions without an immediate win as those of all positions. And we had searched 93 of the benchmark's positions deeper with the line first than with the choice; at equal depth one more of them differs. We confirmed each fault with our own programs and corrected it. The first two had not touched a published result: the corrected programs accept both tables of \bp{5}{4}, the certificates and the eight strategies again, and refuse damaged, empty and mismatched ones. The review also asked for the bot games that version~1.5 had left out; played again, they weakened one of its claims (Sect.~\ref{sec:ladder}). The change log gives the details.
+
+\paragraph{A clean rerun.} We rebuilt every program from a fresh copy of the package and reran the quick part of its reproduction script, which regenerates the cross-check, the exact counts and solutions, the small-board searches, the greedy self-play, the scan of the archived game records with its follow-ups, the keys of the sampled positions and the experiment with history scores, and compares them with the archived outputs. All agreed. The programs of the long runs play and search as they did in version~1.0, whose clean rerun reproduced every deterministic output of those runs exactly, and the opening searches at every depth that the rerun completed. What has been added since is the bounded search, a separate build; two options that list the sampler's positions and change the history scores; the switch for the printed rules; and a record of the moves that the bots choose.
+
+\paragraph{What rests on one implementation.} The values of all seven small variants come from two or more programs written apart, under both readings of the rules, and so do the bounds and forced results that we give for single positions of the real game and for the openings of \bp{6}{4} and \bp{6}{8}. The rest does not. On the first engine and its tools alone rest the searches' node counts and growth factors, the proof-number searches, the backward search, the greedy bot's statistics and the loop statistics. The bots' games are deterministic, and the review replayed the \SeatGamesReplayed{} of version~1.5's larger samples with an edited copy of our program, which tests the record and not the program. The size of a proof graph also depends on how the solver breaks ties. All times, and the projections of Sect.~\ref{sec:cost} that build on them, come from single runs on the machines named in Sect.~\ref{sec:method}. And all programs, the reviewer's included, depend on the reading of the rules in Sect.~\ref{sec:rules}, which each took from the same published sources.
+
+\section{Related Work}\label{sec:related}
+
+\paragraph{Solved games.} Allis defined the levels of solution and solved several games~\cite{Allis1994}; van den Herik, Uiterwijk and van Rijswijck surveyed solved games and the factors that decide which can be solved~\cite{vandenHerik2002}. Retrograde analysis solved Awari, whose positions can repeat~\cite{Romein2002}, and Pentago strongly, in parallel and in memory~\cite{Irving2014}. Checkers was solved weakly by endgame databases and forward proof search~\cite{Schaeffer2007}, and Othello weakly, as a draw~\cite{Takizawa2023}.
+
+\paragraph{Proof search.} Proof-number search~\cite{Allis1994pns} and its depth-first variant df-pn~\cite{Nagai2002} are standard tools for proving wins; the $1+\varepsilon$ trick~\cite{Pawlewicz2007} and weak proof numbers~\cite{Ueda2008} reduce their trouble with transpositions, and Kishimoto and M\"uller gave a general solution to the graph-history interaction problem that repetitions cause~\cite{Kishimoto2004}.
+
+\paragraph{boop.} Richoux's program plays boop at a strong human level, and his self-play results bear on the balance between the seats~\cite{Richoux2024}. AlphaBoop, a network trained by self-play in the manner of AlphaZero, plays on Board Game Arena; its author reports that it puts the first player's chances at the start at 60\%, and at 90\% in the variant for young players, which has no cats~\cite{AlphaBoop}. We know of no other work that solves a variant of the game or counts its positions.
+
+\section{Conclusion}
+
+We solved seven small variants of boop exactly, the largest strongly: on the $5\times5$ board with four pieces a player, the first player wins in \FFPlies{} plies, only by opening in the center, and a second program written apart from ours gives every position the same value. The choice that the printed rules leave, and Board Game Arena's do not, changes none of these results, but it turns the draws after that variant's other openings into losses, and it comes up in a third to a half of the games between bots that search two or three plies. We counted the candidate positions of the real game exactly, $\CandFilt$ up to symmetry, and showed, as independent searches confirm, that neither player can force a win within \DeepestNoWin{} plies of its opening. The players' cat totals divide the game into \LayerPairs{} coupled pairs of layers and confine all repetition to these pairs. The cost of forward search from the opening grew fast with depth, even with a sound bound on the turns that a win needs, and on \bp{5}{4} layered retrograde analysis was far cheaper than forward search. Bots let short forced wins slip dozens of plies before their games ended, usually keeping a longer win but at least twice turning a win into a loss, so the length of bot games does not tell how deep a forward proof must reach. The relative costs of forward, retrograde and hybrid solutions of the real game remain open. Open questions include the value of the four-piece variant on the $6\times6$ board, which our layered solver could settle on a machine with room for \SixFourGB~GB of values and index and \SixFourMarkGB~GB of marks; the value of the final stage of the real game, a closed problem of $\StageFilt$ candidates, \SevenShare\% of them immediate wins; and whether either seat has the advantage in the real game: our depth-3 bot gives the first a small edge, as do a reviewer's bot and a trained network, Richoux's programs disagree among themselves, and none of this settles it.
+
+\paragraph{Use of AI tools.} This paper and its programs were written by Claude Opus 5.5 and Claude Opus 5.6 (Anthropic), AI systems, as prompted by Max Bentovim, who posed the question and approved each step of the work. Claude Opus 5.5 chose the ruleset, designed and wrote the programs, ran the computations and wrote the text of versions 1.0 to 1.4. Claude Opus 5.6 did the same for what versions~1.5 and~1.6 add: the comparison with the printed rules, the second engine, the certificates and their checker, the larger samples of bot games, the benchmark, and the corrections after the fourth review. The four reviews by Astra, another AI system, obtained by Max Bentovim, are described in Sect.~\ref{sec:verification}. No person has reviewed the work. The Python reference implementation, the second engine and the certificate checker were written by the same system as the engine that they check, or by its successor with that engine at hand, so they guard against slips in coding but not against a misreading of the rules that all share; the reviewer's programs were written apart from ours. Max Bentovim is responsible for publishing this work.
+
+\paragraph{Data availability.} The programs, the scripts that reproduce every result and table, the raw outputs, the certificates, the benchmark, the change log and the source of this paper are at \url{https://github.com/MaxBentovim/TowardSolvingBoop}; this paper belongs to version~1.6 of that package. The eight strategies for \bp{5}{4}, 1.7~GB of text, are not in it; a script writes them again and compares their checksums.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

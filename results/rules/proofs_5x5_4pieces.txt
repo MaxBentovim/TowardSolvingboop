@@ -1,0 +1,44 @@
+== The line first: the first player wins, by opening in the centre
+...../...../...../...../..... 0 0: the player to move wins within 47 plies
+PROVED under bga, from the starts above: 4441687 positions with that player to move, 360942 with the opponent, 17257523 answers tried
+the strategy: 4441687 moves, SHA-256 934f839779c4c109cff65a81695cd9e80f1bc0a27b751ddbebdb578c0c7fcb99
+== The line first: and not faster
+...../...../...../...../..... 0 0: the player to move cannot win within 46 plies
+PROVED under bga, from the starts above: 4555974 positions with that player to move, 296574 with the opponent, 13384341 answers tried
+the strategy: 4555974 moves, SHA-256 30ac59a315c55d974779343f2fdb09b2958b8eb9b30853bc8f008f417c9e68d3
+== The line first: after each of the five other openings the second player, to move, never loses
+...../...../...../...../....o 0 0: the player to move never loses
+...../...../...../...../...o. 0 0: the player to move never loses
+...../...../...../...../..o.. 0 0: the player to move never loses
+...../...../...../...o./..... 0 0: the player to move never loses
+...../...../...../..o../..... 0 0: the player to move never loses
+PROVED under bga, from the starts above: 3901664 positions with that player to move, 263947 with the opponent, 12241452 answers tried
+the strategy: 3901664 moves, SHA-256 cad65f6cde549eb73ccad53b509a321a025103138281f04cdea2f77e51ab0895
+== The line first: nor does the first player, whatever the second replies
+each of the 65 positions: the player to move never loses
+PROVED under bga, from the starts above: 3919217 positions with that player to move, 264275 with the opponent, 12225728 answers tried
+the strategy: 3919217 moves, SHA-256 92bce4b1e1dbc70a63563ade856a016bf40d530a7efbd50070bfc9960b4c2b5b
+== The choice: the first player wins, by opening in the centre
+...../...../...../...../..... 0 0: the player to move wins within 47 plies
+PROVED under rulebook, from the starts above: 4386261 positions with that player to move, 352707 with the opponent, 17340371 answers tried
+the strategy: 4386261 moves, SHA-256 61ff30acb72e1d7ecd67f808346cd4fcd9dbe87c4d6d8bdbdb63c8c87a3bcd93
+== The choice: and not faster
+...../...../...../...../..... 0 0: the player to move cannot win within 46 plies
+PROVED under rulebook, from the starts above: 4407411 positions with that player to move, 278824 with the opponent, 12917760 answers tried
+the strategy: 4407411 moves, SHA-256 4cea6bd55ebc01bf6800cc42cd23a2477a2af5e9ba6b2d18cc41b514d5ad50ea
+== The choice: after each of the five other openings the second player, to move, wins
+...../...../...../...../....o 0 0: the player to move wins within 61 plies
+...../...../...../...../...o. 0 0: the player to move wins within 61 plies
+...../...../...../...../..o.. 0 0: the player to move wins within 61 plies
+...../...../...../...o./..... 0 0: the player to move wins within 61 plies
+...../...../...../..o../..... 0 0: the player to move wins within 61 plies
+PROVED under rulebook, from the starts above: 4901852 positions with that player to move, 398019 with the opponent, 19394394 answers tried
+the strategy: 4901852 moves, SHA-256 f51d51649925906bb405e52532409296defcd42eb5a73657fb932d3b85804afe
+== The choice: and not faster
+...../...../...../...../....o 0 0: the player to move cannot win within 60 plies
+...../...../...../...../...o. 0 0: the player to move cannot win within 60 plies
+...../...../...../...../..o.. 0 0: the player to move cannot win within 60 plies
+...../...../...../...o./..... 0 0: the player to move cannot win within 60 plies
+...../...../...../..o../..... 0 0: the player to move cannot win within 60 plies
+PROVED under rulebook, from the starts above: 8048727 positions with that player to move, 650076 with the opponent, 29435946 answers tried
+the strategy: 8048727 moves, SHA-256 7fc474d75dd9848a082b085ec7cc4a7eb586d6ff2aad6ea5c782488f0d9318b9

@@ -1,0 +1,20 @@
+boop(3,3) playout positions: 400 positions, 2306 successors, 24 with a winning move: all match
+boop(3,4) playout positions: 400 positions, 1808 successors, 0 with a winning move: all match
+boop(4,4) playout positions: 400 positions, 5657 successors, 39 with a winning move: all match
+boop(4,6) playout positions: 400 positions, 5091 successors, 5 with a winning move: all match
+boop(4,8) playout positions: 400 positions, 5460 successors, 6 with a winning move: all match
+boop(5,4) playout positions: 400 positions, 12684 successors, 74 with a winning move: all match
+boop(5,6) playout positions: 400 positions, 9905 successors, 48 with a winning move: all match
+boop(6,5) playout positions: 400 positions, 25205 successors, 68 with a winning move: all match
+boop(6,8) playout positions: 400 positions, 18097 successors, 48 with a winning move: all match
+boop(4,4) random placements: 400 positions, 5704 successors, 23 with a winning move: all match
+boop(4,8) random placements: 150 positions, 1780 successors, 35 with a winning move: all match
+boop(5,5) random placements: 150 positions, 4263 successors, 10 with a winning move: all match
+boop(5,8) random placements: 150 positions, 3832 successors, 28 with a winning move: all match
+boop(6,6) random placements: 150 positions, 6405 successors, 12 with a winning move: all match
+boop(6,8) random placements: 150 positions, 6453 successors, 14 with a winning move: all match
+successor sets: 4750 positions compared, all match
+boop(3,3) solved by the Python reference: positions 4463, wins 1701, losses 597, draws 2165, start DRAW plies 0; C solver: match
+boop(3,4) solved by the Python reference: positions 24, wins 0, losses 0, draws 24, start DRAW plies 0; C solver: match
+boop(4,3) solved by the Python reference: positions 83594, wins 51622, losses 14010, draws 17962, start DRAW plies 0; C solver: match
+all checks passed

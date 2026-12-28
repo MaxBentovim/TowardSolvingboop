@@ -1,0 +1,17 @@
+141,902,811 candidate positions
+  the result changes in 1,747,847 (1.23%); same result, faster in 13,797,434, slower in 3,757,416 (12.37%)
+    loss -> win: 637,122
+    win -> loss: 392,553
+    win -> draw: 222,213
+    loss -> draw: 192,853
+    draw -> win: 165,807
+    draw -> loss: 137,299
+118,096,994 positions reachable under both
+  the result changes in 1,352,408 (1.15%); same result, faster in 11,051,922, slower in 2,988,875 (11.89%)
+    loss -> win: 509,065
+    win -> loss: 273,211
+    win -> draw: 177,120
+    loss -> draw: 160,933
+    draw -> win: 131,101
+    draw -> loss: 100,978
+reachable only under the printed rules: 1,811,268; only under Board Game Arena's: 0

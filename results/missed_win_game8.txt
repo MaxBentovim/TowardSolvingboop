@@ -1,0 +1,125 @@
+position 000860413202540012000140401a0240, player to move X (x kitten, X cat), opponent O
+  6 . . O . O . 
+  5 X . . X . . 
+  4 . . . . . X 
+  3 . x X O . . 
+  2 O . . . . . 
+  1 X . . . . . 
+    a b c d e f 
+  cats in all: xX 6, oO 8
+forced win in 5 plies
+winning first moves: cat b2;
+move played: kitten on a3, line removed
+main line:
+  winning moves here: cat b2;
+  1. X: cat on b2
+  6 . . O . O . 
+  5 X . . X . . 
+  4 . x . X . X 
+  3 . . . O . . 
+  2 . X . . . . 
+  1 . . . . . . 
+    a b c d e f 
+  cats in all: oO 8, xX 6
+  2. O: cat on f6   (27 replies, each lost within 3 more plies)
+  6 . . O O . O 
+  5 X . . X . . 
+  4 . x . X . X 
+  3 . . . O . . 
+  2 . X . . . . 
+  1 . . . . . . 
+    a b c d e f 
+  cats in all: xX 6, oO 8
+  winning moves here: cat b5;
+  3. X: cat on b5
+  6 . . . O . O 
+  5 . X . X . . 
+  4 . . . X . X 
+  3 . x . O . . 
+  2 . X . . . . 
+  1 . . . . . . 
+    a b c d e f 
+  cats in all: oO 8, xX 6
+  4. O: cat on a6   (27 replies, each lost within 1 more plies)
+  6 O . . O . O 
+  5 . . . X . . 
+  4 . . X X . X 
+  3 . x . O . . 
+  2 . X . . . . 
+  1 . . . . . . 
+    a b c d e f 
+  cats in all: xX 6, oO 8
+  winning moves here: cat c6 (wins at once); cat e6 (wins at once); cat e5 (wins at once); cat b4 (wins at once); cat e4 (wins at once); cat c3 (wins at once);
+  5. X: cat on c6, wins
+position 00088041220254040020240001200014, player to move X (x kitten, X cat), opponent O
+  6 . . X . X . 
+  5 O . . O . . 
+  4 . . . . . O 
+  3 . . . X . . 
+  2 X . . . . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: xX 8, oO 8
+forced win in 7 plies
+winning first moves: cat d4;
+move played: cat on d4
+main line:
+  winning moves here: cat d4;
+  1. X: cat on d4
+  6 . . X O X . 
+  5 O . . . . . 
+  4 . . . X . O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: oO 8, xX 8
+  2. O: cat on b5   (27 replies, each lost within 5 more plies)
+  6 . . . O X . 
+  5 . O . . . . 
+  4 . . . X . O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: xX 8, oO 8
+  winning moves here: cat b4; cat d1; cat e1;
+  3. X: cat on b4
+  6 . O . O X . 
+  5 . . . . . . 
+  4 . X . X . O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: oO 8, xX 8
+  4. O: cat on c4   (27 replies, each lost within 3 more plies)
+  6 . O . O X . 
+  5 . . . . . . 
+  4 X . O . X O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: xX 8, oO 8
+  winning moves here: cat d4;
+  5. X: cat on d4
+  6 . O . O X . 
+  5 . . . . . . 
+  4 X O . X X O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: oO 8, xX 8
+  6. O: cat on a6   (25 replies, each lost within 1 more plies)
+  6 O . O O X . 
+  5 . . . . . . 
+  4 X O . X X O 
+  3 . . . . . . 
+  2 X . . X . . 
+  1 O . . . . . 
+    a b c d e f 
+  cats in all: xX 8, oO 8
+  winning moves here: cat f5 (wins at once); cat c4 (wins at once); cat c3 (wins at once);
+  7. X: cat on f5, wins

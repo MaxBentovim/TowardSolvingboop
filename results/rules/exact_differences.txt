@@ -1,0 +1,37 @@
+boop(3,3)
+4,463 positions reachable under both, 257 only under the printed rules
+  the result changes in 15 (0.34%); same result, faster in 48, slower in 3 (1.14%)
+    draw -> win: 9
+    loss -> draw: 3
+    win -> draw: 2
+    draw -> loss: 1
+boop(3,4)
+24 positions reachable under both, 0 only under the printed rules
+  the result changes in 0 (0.00%); same result, faster in 0, slower in 0 (0.00%)
+boop(4,3)
+83,594 positions reachable under both, 940 only under the printed rules
+  the result changes in 166 (0.20%); same result, faster in 1,268, slower in 0 (1.52%)
+    draw -> win: 114
+    draw -> loss: 52
+boop(4,4)
+5,478,914 positions reachable under both, 219,518 only under the printed rules
+  the result changes in 46,958 (0.86%); same result, faster in 241,167, slower in 11,336 (4.61%)
+    draw -> win: 35,186
+    loss -> draw: 5,180
+    draw -> loss: 4,168
+    win -> draw: 2,362
+    loss -> win: 62
+boop(5,3)
+585,981 positions reachable under both, 4,609 only under the printed rules
+  the result changes in 2,521 (0.43%); same result, faster in 2,730, slower in 628 (0.57%)
+    win -> loss: 1,395
+    loss -> win: 1,013
+    draw -> win: 37
+    draw -> loss: 31
+    loss -> draw: 27
+    win -> draw: 18
+boop(6,3)
+2,723,461 positions reachable under both, 19,108 only under the printed rules
+  the result changes in 7,049 (0.26%); same result, faster in 2,169, slower in 768 (0.11%)
+    loss -> win: 4,390
+    win -> loss: 2,659

@@ -1,0 +1,20 @@
+boop 6x6, 8 pieces a player
+  positions (player to move's view): 1.3770e+18
+  with the 8 symmetries merged:       1.7212e+17
+  largest layer, cat totals (4, 4):   1.2516e+16
+  final stage, both 8 cats:          3.1672e+12
+  both players with at least 7 cats: 2.3637e+14
+  both players with at least 6 cats: 3.7669e+15
+  both players with at least 5 cats: 2.2952e+16
+Bound against exact counts of reachable positions (symmetries merged; exact counts
+from boop.c, results/exact_solves.txt and results/final_stage.txt):
+  full game 4x4, 3 pieces: bound 109,658
+  full game 4x4, 4 pieces: bound 7,706,683
+  full game 5x5, 3 pieces: bound 695,252
+  full game 6x6, 3 pieces: bound 3,095,408
+  full game 5x5, 4 pieces: bound 1.42e+08 (not solved exactly)
+  full game 6x6, 4 pieces: bound 1.44e+09 (not solved exactly)
+  final stage 4x4, 8 cats: bound 4,021,089
+  final stage 5x5, 4 cats: bound 600,169
+  final stage 5x5, 5 cats: bound 15,003,775
+  final stage 6x6, 4 cats: bound 5,922,508

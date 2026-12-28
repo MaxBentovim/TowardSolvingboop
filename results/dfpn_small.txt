@@ -1,0 +1,6 @@
+N=6 P=3 depth  9 (first win?): no  nodes 137736  stored 111208  1.5s
+N=6 P=3 depth 10 (second win?): no  nodes 351700  stored 291129  3.9s
+N=6 P=3 depth 11 (first win?): YES  nodes 903020  stored 778107  9.9s
+N=5 P=3 depth 13 (first win?): no  nodes 557551  stored 440992  3.8s
+N=5 P=3 depth 14 (second win?): no  nodes 602939  stored 483558  4.2s
+N=5 P=3 depth 15 (first win?): YES  nodes 673579  stored 542748  4.7s

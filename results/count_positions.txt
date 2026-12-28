@@ -1,0 +1,33 @@
+boop(3,3) inventory: classes 10,856  final stage 219  mean placements 6.0516  placements 65,696
+boop(3,3) filtered : classes 10,856  final stage 219  mean placements 6.0516  placements 65,696
+boop(3,4) inventory: classes 160,099  final stage 971  mean placements 4.7220  placements 755,984
+boop(3,4) filtered : classes 158,793  final stage 915  mean placements 4.7247  placements 750,256
+boop(4,3) inventory: classes 111,772  final stage 1,933  mean placements 12.7310  placements 1,422,972
+boop(4,3) filtered : classes 111,772  final stage 1,933  mean placements 12.7310  placements 1,422,972
+boop(4,4) inventory: classes 7,729,101  final stage 35,095  mean placements 11.1405  placements 86,106,148
+boop(4,4) filtered : classes 7,695,047  final stage 33,940  mean placements 11.1414  placements 85,733,244
+boop(5,3) inventory: classes 704,148  final stage 11,668  mean placements 21.6466  placements 15,242,444
+boop(5,3) filtered : classes 704,148  final stage 11,668  mean placements 21.6466  placements 15,242,444
+boop(5,4) inventory: classes 142,236,817  final stage 602,744  mean placements 19.9685  placements 2,840,260,524
+boop(5,4) filtered : classes 141,902,811  final stage 591,803  mean placements 19.9688  placements 2,833,623,140
+boop(6,3) inventory: classes 3,106,576  final stage 50,275  mean placements 32.5893  placements 101,241,156
+boop(6,3) filtered : classes 3,106,576  final stage 50,275  mean placements 32.5893  placements 101,241,156
+boop(6,4) inventory: classes 1,442,419,616  final stage 5,926,525  mean placements 30.8901  placements 44,556,458,952
+boop(6,4) filtered : classes 1,440,538,596  final stage 5,866,167  mean placements 30.8902  placements 44,498,484,632
+final stages of small boards, filtered (compare results/exact_final_stage.txt):
+  stage 4x4, 3 cats: 1,933
+  stage 4x4, 4 cats: 33,940
+  stage 4x4, 5 cats: 251,531
+  stage 4x4, 6 cats: 876,761
+  stage 4x4, 7 cats: 1,709,623
+  stage 4x4, 8 cats: 2,326,670
+  stage 5x5, 3 cats: 11,668
+  stage 5x5, 4 cats: 591,803
+  stage 5x5, 5 cats: 13,994,747
+  stage 6x6, 3 cats: 50,275
+  stage 6x6, 4 cats: 5,866,167
+boop(6,8) inventory: classes 172,120,088,077,943,070  final stage 3,167,186,046,999  mean placements 24.2961  placements 4,181,841,406,761,958,584
+boop(6,8) filtered : classes 165,008,109,983,430,185  final stage 2,280,408,237,848  mean placements 24.3009  placements 4,009,840,200,684,912,932
+boop(6,8) filtered final stage by the mover's cats on the board: 0: 955,244, 1: 27,959,945, 2: 396,018,052, 3: 3,609,460,151, 4: 23,785,419,980, 5: 120,709,914,552, 6: 490,724,152,374, 7: 1,641,154,357,550
+boop(6,8) inventory: largest ordered layer (4, 4) 12,516,162,232,860,366; largest coupled pair (3, 4) 20,165,130,780,677,358 (= 5.04 PB at two bits a position); pairs 45; both >= 6 cats 3,766,852,467,214,878; both >= 7 cats 236,368,854,907,440
+boop(6,8) filtered : largest ordered layer (4, 4) 12,198,734,626,395,051; largest coupled pair (3, 4) 19,842,414,447,590,585 (= 4.96 PB at two bits a position); pairs 45; both >= 6 cats 3,258,591,935,492,260; both >= 7 cats 189,547,857,901,284

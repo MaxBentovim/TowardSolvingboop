@@ -1,0 +1,5 @@
+boop(6,8) final stage, mover with 7 cats on the board: 1000000 of 1000000 sampled candidates have an immediate win
+boop(5,5) final stage, mover with 4 cats on the board: 1000000 of 1000000 sampled candidates have an immediate win
+boop(5,4) final stage, mover with 3 cats on the board: 1000000 of 1000000 sampled candidates have an immediate win
+boop(4,4) final stage, mover with 3 cats on the board: 1000000 of 1000000 sampled candidates have an immediate win
+boop(4,5) final stage, mover with 4 cats on the board: 998139 of 1000000 sampled candidates have an immediate win

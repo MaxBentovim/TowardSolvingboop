@@ -1,0 +1,32 @@
+boop(6,8) records: 77 games, 3644 turns that did not win; lines removed 412, single pieces removed 112
+  turns ending with both a line and all 8 pieces on the board: 42 (1.15% of turns), in 35 games (45.5%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 156 (4.28%)
+boop(4,3) greedy: 2000 games, 38134 turns that did not win; lines removed 581, single pieces removed 7921
+  turns ending with both a line and all 3 pieces on the board: 581 (1.52% of turns), in 542 games (27.1%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 1126 (2.95%)
+boop(4,4) greedy: 2000 games, 136010 turns that did not win; lines removed 3979, single pieces removed 3395
+  turns ending with both a line and all 4 pieces on the board: 878 (0.65% of turns), in 792 games (39.6%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 1428 (1.05%)
+boop(5,3) greedy: 2000 games, 26662 turns that did not win; lines removed 306, single pieces removed 9374
+  turns ending with both a line and all 3 pieces on the board: 306 (1.15% of turns), in 294 games (14.7%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 621 (2.33%)
+boop(5,4) greedy: 2000 games, 47575 turns that did not win; lines removed 2743, single pieces removed 7678
+  turns ending with both a line and all 4 pieces on the board: 1191 (2.50% of turns), in 1033 games (51.6%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 1997 (4.20%)
+boop(6,3) greedy: 2000 games, 24270 turns that did not win; lines removed 302, single pieces removed 9823
+  turns ending with both a line and all 3 pieces on the board: 302 (1.24% of turns), in 285 games (14.2%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 582 (2.40%)
+boop(6,4) greedy: 2000 games, 38506 turns that did not win; lines removed 2476, single pieces removed 8610
+  turns ending with both a line and all 4 pieces on the board: 1560 (4.05% of turns), in 1222 games (61.1%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 2319 (6.02%)
+boop(6,8) greedy: 2000 games, 84479 turns that did not win; lines removed 13425, single pieces removed 38
+  turns ending with both a line and all 8 pieces on the board: 58 (0.07% of turns), in 57 games (2.9%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 72 (0.09%)

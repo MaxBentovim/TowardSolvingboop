@@ -1,0 +1,95 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{Allis1994pns}
+Allis, L.V., van~der Meulen, M., van~den Herik, H.J.: Proof-number search.
+  Artificial Intelligence  \textbf{66}(1),  91--124 (1994).
+  \doi{10.1016/0004-3702(94)90004-3}
+
+\bibitem{Allis1994}
+Allis, L.V.: Searching for Solutions in Games and Artificial Intelligence.
+  Ph.D. thesis, University of Limburg, Maastricht, The Netherlands (1994).
+  \doi{10.26481/dis.19940923la}
+
+\bibitem{BGA}
+{Board Game Arena}: Game help for boop. (rules summary).
+  \url{https://en.doc.boardgamearena.com/Gamehelpboop} (2024), revision of 26
+  Feb 2024, accessed 17 and 24 Dec 2026
+
+\bibitem{BoopRules}
+Brady, S.: boop. Rulebook of the game, Smirk \& Laughter Games (Smirk \& Dagger
+  Games), Sandy Hook, CT (2022)
+
+\bibitem{BoopFAQ}
+{Dized}: boop.: Frequently asked questions.
+  \url{https://rules.dized.com/game/3_U-I3tNQyW4X0aaWER7YA/faq} (2026),
+  accessed 24 Dec 2026
+
+\bibitem{BoopHalls}
+{Dized}: Boop the {Halls}: Frequently asked questions.
+  \url{https://rules.dized.com/game/3hRB-k7FTiGQmV1HZ-W7Hw/faq} (2026),
+  accessed 24 Dec 2026
+
+\bibitem{vandenHerik2002}
+van~den Herik, H.J., Uiterwijk, J.W.H.M., van Rijswijck, J.: Games solved: Now
+  and in the future. Artificial Intelligence  \textbf{134}(1--2),  277--311
+  (2002). \doi{10.1016/S0004-3702(01)00152-7}
+
+\bibitem{Irving2014}
+Irving, G.: Pentago is a first player win: Strongly solving a game using
+  parallel in-core retrograde analysis. arXiv preprint arXiv:1404.0743 (2014)
+
+\bibitem{Kishimoto2004}
+Kishimoto, A., M{\"u}ller, M.: A general solution to the graph history
+  interaction problem. In: Proceedings of the 19th National Conference on
+  Artificial Intelligence (AAAI-04). pp. 644--649. AAAI Press, Menlo Park, CA
+  (2004)
+
+\bibitem{Nagai2002}
+Nagai, A.: Df-pn Algorithm for Searching {AND/OR} Trees and Its Applications.
+  Ph.D. thesis, University of Tokyo, Tokyo, Japan (2002)
+
+\bibitem{AlphaBoop}
+{PandaHuggles}: {AlphaBoop}: the strongest {AI} for {Boop}. Post on the forum
+  of Board Game Arena,
+  \url{https://forum.boardgamearena.com/viewtopic.php?p=169231} (2024), 14 Feb
+  2024, accessed 25 Dec 2026
+
+\bibitem{Pawlewicz2007}
+Pawlewicz, J., Lew, {\L}.: Improving depth-first {PN}-search: $1+\varepsilon$
+  trick. In: van~den Herik, H.J., Ciancarini, P., Donkers, H.H.L.M.J. (eds.)
+  Computers and Games (CG 2006). Lecture Notes in Computer Science, vol.~4630,
+  pp. 160--171. Springer, Berlin, Heidelberg (2007).
+  \doi{10.1007/978-3-540-75538-8_14}
+
+\bibitem{Richoux2024}
+Richoux, F.: Injecting combinatorial optimization into {MCTS}: Application to
+  the board game boop. arXiv preprint arXiv:2406.08766 (2024)
+
+\bibitem{Romein2002}
+Romein, J.W., Bal, H.E.: Awari is solved. ICGA Journal  \textbf{25}(3),
+  162--165 (2002). \doi{10.3233/ICG-2002-25306}
+
+\bibitem{Schaeffer1989}
+Schaeffer, J.: The history heuristic and alpha-beta search enhancements in
+  practice. IEEE Transactions on Pattern Analysis and Machine Intelligence
+  \textbf{11}(11),  1203--1212 (1989). \doi{10.1109/34.42858}
+
+\bibitem{Schaeffer2007}
+Schaeffer, J., Burch, N., Bj{\"o}rnsson, Y., Kishimoto, A., M{\"u}ller, M.,
+  Lake, R., Lu, P., Sutphen, S.: Checkers is solved. Science
+  \textbf{317}(5844),  1518--1522 (2007). \doi{10.1126/science.1144079}
+
+\bibitem{Takizawa2023}
+Takizawa, H.: Othello is solved. arXiv preprint arXiv:2310.19387 (2023), first
+  version 30 Oct 2023, third version 2 Jan 2024
+
+\bibitem{Ueda2008}
+Ueda, T., Hashimoto, T., Hashimoto, J., Iida, H.: Weak proof-number search. In:
+  van~den Herik, H.J., Xu, X., Ma, Z., Winands, M.H.M. (eds.) Computers and
+  Games (CG 2008). Lecture Notes in Computer Science, vol.~5131, pp. 157--168.
+  Springer, Berlin, Heidelberg (2008). \doi{10.1007/978-3-540-87608-3_15}
+
+\end{thebibliography}

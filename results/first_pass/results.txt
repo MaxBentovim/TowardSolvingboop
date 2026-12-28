@@ -1,0 +1,6 @@
+N=3 P=3 positions=4454 edges=32753 win=1698 loss=594 draw=2162 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=0.0
+N=3 P=4 positions=24 edges=108 win=0 loss=0 draw=24 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=0.0
+N=4 P=3 positions=83582 edges=1769095 win=51619 loss=14006 draw=17957 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=1.1
+N=4 P=4 positions=5336963 edges=113569910 win=2398516 loss=510971 draw=2427476 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=134.5
+N=5 P=3 positions=585958 edges=22408287 win=446577 loss=138397 draw=984 result=FIRST plies=15 firstmoves=6(w2/l4/d0) proof=33506 bad=0 time=19.0
+N=6 P=3 positions=2723426 edges=161219886 win=2097868 loss=625558 draw=0 result=FIRST plies=11 firstmoves=6(w2/l4/d0) proof=90018 bad=0 time=176.5

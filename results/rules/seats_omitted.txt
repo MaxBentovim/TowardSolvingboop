@@ -1,0 +1,15 @@
+# The four seeds whose depth-3 games are left out of seats.txt, because they ran into a time limit: 400 games from each
+# under both rule sets, played for version 1.6. A run's games depend on its seed alone, so its first games are those of
+# the batch that was left out, whose size was not recorded.
+#   ./ladder 6 8 selfplay 3 400 SEED     built without and with -DRULEBOOK
+# Columns as in seats.txt: rules, search depth, seed, games, won by the first player, won by the second, ended by repetition.
+#   bga       1,600 games   781 - 733   51.6% +- 1.3
+#   rulebook  1,600 games   744 - 771   49.1% +- 1.3
+bga 3 101 400 198 167 35
+bga 3 102 400 205 174 21
+bga 3 211 400 189 199 12
+bga 3 212 400 189 193 18
+rulebook 3 101 400 202 177 21
+rulebook 3 102 400 179 197 24
+rulebook 3 211 400 183 196 21
+rulebook 3 212 400 180 201 19

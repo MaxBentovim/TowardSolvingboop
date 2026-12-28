@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper as below."
+title: "Toward Solving boop: paper, programs, checks and data"
+abstract: >-
+  The paper "Toward Solving boop: Exact Small Variants and the Cost of the Full Game" with the
+  programs, checks and raw outputs behind it. boop. is a two-player game on a 6x6 board in which each
+  piece placed pushes its neighbours away; three kittens in a row graduate to cats and three cats in a
+  row win. The players' cat totals split the game into 45 coupled pairs of layers, with
+  165,008,109,983,430,185 candidate positions up to symmetry. With three pieces a player the first
+  player wins on 5x5 and 6x6 boards; the 3x3 and 4x4 variants are draws. With four pieces on the 5x5
+  board, solved strongly by layered retrograde analysis over all 141,902,811 candidates, the first
+  player wins in 47 plies, only by opening in the centre; a reviewer's own solver gives every position the
+  same value. A choice that the printed rules leave and Board Game Arena's do not changes none of these
+  results, but turns the draws after that variant's other openings into losses. In the real game, a search
+  pruned by a bound on the turns that a win needs shows that no forced win exists within 18 plies of
+  the opening, which an independent search confirms; bots let short forced wins slip long before their
+  games end, at least twice turning a win into a loss. In the final stage, a player with seven cats on
+  the board wins at once, which settles 72% of it. Scaled from the 5x5 solution, a strong solution of
+  the real game would need some 10^20 successor lookups. Versions 1.1 to 1.3 and 1.6 correct errors that
+  four reviews by Astra, another AI system, found; version 1.4 adds the 5x5 four-piece solution;
+  version 1.5 adds the printed rules, a second engine, certificates that a short program checks, and a
+  benchmark of 6,800 positions.
+authors:
+  - name: "Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim"
+version: 1.6.0
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/MaxBentovim/TowardSolvingBoop"
+url: "https://github.com/MaxBentovim/TowardSolvingBoop"
+keywords:
+  - boop
+  - solved games
+  - retrograde analysis
+  - proof search
+  - proof-number search
+  - game complexity
+preferred-citation:
+  type: report
+  title: "Toward Solving boop: Exact Small Variants and the Cost of the Full Game"
+  authors:
+    - name: "Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim"
+  year: 2026
+  url: "https://github.com/MaxBentovim/TowardSolvingBoop"

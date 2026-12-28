@@ -1,0 +1,109 @@
+position 0000400800000000280a020008000003, player to move X (x kitten, X cat), opponent O
+  6 x x . . . o 
+  5 . . . . . . 
+  4 . o . o . . 
+  3 . . . . . o 
+  2 . o . X . . 
+  1 . . . . . . 
+    a b c d e f 
+  cats in all: xX 4, oO 0
+forced win in 5 plies
+winning first moves: cat b3; cat c2;
+move played: kitten on c2
+after cat on b3: 27 replies; moves that keep a win within 3 plies after each:
+  kitten on c6: cat a3; cat e1;
+  kitten on d6: cat a4; cat a3; cat e2; cat e1;
+  kitten on e6: cat a4; cat a3; cat e2; cat e1;
+  kitten on a5: cat a4; cat a3; cat e2; cat e1;
+  kitten on c5: cat a4; cat a3; cat e2; cat e1;
+  kitten on d5: cat a4; cat a3; cat e2;
+  kitten on e5: cat a4; cat e2;
+  kitten on f5: cat a4; cat a3; cat e2; cat e1;
+  kitten on a4: cat a3; cat e1;
+  kitten on b4: cat a4; cat a3; cat b2; cat e2; cat e1;
+  kitten on c4: cat a4; cat a3; cat e2; cat e1;
+  kitten on e4: cat a4; cat a3; cat e2; cat e1;
+  kitten on f4: cat a4; cat a3; cat e2; cat e1;
+  kitten on a3: cat a4; cat e2;
+  kitten on c3: cat a4; cat e2;
+  kitten on d3: cat a4; cat a3; cat e2;
+  kitten on e3: cat a4; cat a3; cat e2; cat e1;
+  kitten on a2: cat a4; cat c4; cat a3; cat e2; cat e1;
+  kitten on b2: cat a3; cat e2; cat e1;
+  kitten on c2: cat a3; cat e1;
+  kitten on e2: cat a3; cat e1;
+  kitten on f2: cat a4; cat a3; cat e2; cat e1;
+  kitten on a1: cat a4; cat a3; cat e2; cat e1;
+  kitten on c1: cat a4; cat a3; cat e2; cat e1;
+  kitten on d1: cat a4; cat a3; cat d3; cat e2; cat e1;
+  kitten on e1: cat a4; cat e2;
+  kitten on f1: cat a4; cat a3; cat e2; cat e1;
+after cat on c2: 27 replies; moves that keep a win within 3 plies after each:
+  kitten on c6: cat b2; cat f2; cat b1; cat f1;
+  kitten on d6: cat b2; cat f2; cat b1; cat f1;
+  kitten on e6: cat b2; cat f2; cat b1; cat f1;
+  kitten on a5: cat b2; cat f2; cat b1; cat f1;
+  kitten on b5: cat b2; cat f2; cat b1; cat f1;
+  kitten on c5: cat b2; cat f2; cat b1; cat f1;
+  kitten on d5: cat b2; cat f2;
+  kitten on e5: cat b2; cat f2; cat b1; cat f1;
+  kitten on f5: cat b2; cat f2; cat b1; cat f1;
+  kitten on a4: cat b2; cat f2; cat f1;
+  kitten on c4: cat b2; cat f2;
+  kitten on e4: cat b3; cat b2; cat f2;
+  kitten on f4: cat b1; cat f1;
+  kitten on a3: cat b2; cat f2; cat b1; cat f1;
+  kitten on b3: cat b2; cat f2; cat b1; cat f1;
+  kitten on c3: cat b2; cat f2; cat b1; cat f1;
+  kitten on d3: cat b2; cat f2;
+  kitten on e3: cat b2; cat f2; cat b1; cat f1;
+  kitten on b2: cat b1; cat f1;
+  kitten on d2: cat b1; cat f1;
+  kitten on f2: cat b1; cat f1;
+  kitten on a1: cat b2; cat f2; cat b1; cat f1;
+  kitten on b1: cat b2; cat f2;
+  kitten on c1: cat c3; cat b2; cat f2; cat b1; cat f1;
+  kitten on d1: cat b2; cat f2; cat b1; cat f1;
+  kitten on e1: cat e3; cat b2; cat f2; cat b1; cat f1;
+  kitten on f1: cat b2; cat f2;
+main line:
+  winning moves here: cat b3; cat c2;
+  1. X: cat on b3
+  6 x x . . . o 
+  5 . o . . . . 
+  4 . . . o . . 
+  3 . X . . . o 
+  2 . . . X . . 
+  1 . o . . . . 
+    a b c d e f 
+  cats in all: oO 0, xX 4
+  2. O: kitten on c6   (27 replies, each lost within 3 more plies)
+  6 x x o . . o 
+  5 . . . . . . 
+  4 o . . o . . 
+  3 . X . . . o 
+  2 . . . X . . 
+  1 . o . . . . 
+    a b c d e f 
+  cats in all: xX 4, oO 0
+  winning moves here: cat a3; cat e1;
+  3. X: cat on a3
+  6 x x o . . o 
+  5 o . . . . . 
+  4 . . . o . . 
+  3 X . X . . o 
+  2 . . . X . . 
+  1 . o . . . . 
+    a b c d e f 
+  cats in all: oO 0, xX 4
+  4. O: kitten on d6   (25 replies, each lost within 1 more plies)
+  6 x x o o . o 
+  5 o . . . . . 
+  4 . . . o . . 
+  3 X . X . . o 
+  2 . . . X . . 
+  1 . o . . . . 
+    a b c d e f 
+  cats in all: xX 4, oO 0
+  winning moves here: cat b4 (wins at once); cat e1 (wins at once);
+  5. X: cat on b4, wins

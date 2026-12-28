@@ -1,0 +1,21 @@
+N=4 P=3 games=2000 noise=0.20: avg legal placements/turn 15.1, games decided 2000 (first 1074, second 926), unfinished after 400 plies 0, avg length of decided games 20.1 plies
+  per game: line graduations 0.29, all-pieces-on-bed kitten graduations 3.96, cat returns 0.00
+  length histogram (plies, buckets of 20): 1224 711 59 3 3 0 0 
+N=4 P=4 games=2000 noise=0.20: avg legal placements/turn 15.3, games decided 1983 (first 1027, second 956), unfinished after 400 plies 17, avg length of decided games 66.2 plies
+  per game: line graduations 1.99, all-pieces-on-bed kitten graduations 1.70, cat returns 0.00
+  length histogram (plies, buckets of 20): 129 906 347 137 78 69 317 
+N=5 P=3 games=2000 noise=0.20: avg legal placements/turn 23.2, games decided 2000 (first 1074, second 926), unfinished after 400 plies 0, avg length of decided games 14.3 plies
+  per game: line graduations 0.15, all-pieces-on-bed kitten graduations 4.69, cat returns 0.00
+  length histogram (plies, buckets of 20): 1924 76 0 0 0 0 0 
+N=5 P=4 games=2000 noise=0.20: avg legal placements/turn 24.4, games decided 2000 (first 1049, second 951), unfinished after 400 plies 0, avg length of decided games 24.8 plies
+  per game: line graduations 1.37, all-pieces-on-bed kitten graduations 3.84, cat returns 0.00
+  length histogram (plies, buckets of 20): 510 1418 72 0 0 0 0 
+N=6 P=3 games=2000 noise=0.20: avg legal placements/turn 33.5, games decided 2000 (first 1082, second 918), unfinished after 400 plies 0, avg length of decided games 13.1 plies
+  per game: line graduations 0.15, all-pieces-on-bed kitten graduations 4.91, cat returns 0.00
+  length histogram (plies, buckets of 20): 1988 12 0 0 0 0 0 
+N=6 P=4 games=2000 noise=0.20: avg legal placements/turn 34.7, games decided 2000 (first 1014, second 986), unfinished after 400 plies 0, avg length of decided games 20.3 plies
+  per game: line graduations 1.24, all-pieces-on-bed kitten graduations 4.30, cat returns 0.00
+  length histogram (plies, buckets of 20): 967 1031 2 0 0 0 0 
+N=6 P=8 games=2000 noise=0.20: avg legal placements/turn 48.6, games decided 2000 (first 1011, second 989), unfinished after 400 plies 0, avg length of decided games 43.2 plies
+  per game: line graduations 6.71, all-pieces-on-bed kitten graduations 0.02, cat returns 0.00
+  length histogram (plies, buckets of 20): 34 847 832 274 13 0 0 

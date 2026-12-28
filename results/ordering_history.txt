@@ -1,0 +1,9 @@
+history unchanged
+N=6 P=8 depth 14 (second win?): no  nodes 268933 (+69590)  0.9s
+RESULT N=6 P=8 unresolved plies=0 nodes=268933 ttstores=63097 time=0.9
+HISTORY_EDIT=clear before depth 14
+N=6 P=8 depth 14 (second win?): no  nodes 263597 (+64254)  1.2s
+RESULT N=6 P=8 unresolved plies=0 nodes=263597 ttstores=61789 time=1.2
+HISTORY_EDIT=swap before depth 14
+N=6 P=8 depth 14 (second win?): no  nodes 1365482 (+1166139)  13.8s
+RESULT N=6 P=8 unresolved plies=0 nodes=1365482 ttstores=608931 time=13.8

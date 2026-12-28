@@ -1,0 +1,33 @@
+N=4 P=3 positions=1933 edges=3337 win=1663 loss=14 draw=256 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=0.0
+DTM win: 1:1653 3:10
+DTM loss: 2:14
+N=4 P=4 positions=33940 edges=69707 win=27638 loss=215 draw=6087 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=0.0
+DTM win: 1:27637 3:1
+DTM loss: 2:215
+N=4 P=5 positions=251531 edges=453343 win=205380 loss=4803 draw=41348 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=0.4
+DTM win: 1:204843 3:480 5:34 7:23
+DTM loss: 2:4474 4:318 6:8 8:3
+N=4 P=6 positions=876761 edges=1232377 win=737092 loss=31142 draw=108527 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=1.4
+DTM win: 1:732609 3:3682 5:689 7:112
+DTM loss: 2:28013 4:2769 6:276 8:84
+N=4 P=7 positions=1709623 edges=1875812 win=1478492 loss=78332 draw=152799 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=3.2
+DTM win: 1:1468430 3:8265 5:1502 7:287 9:8
+DTM loss: 2:70415 4:7001 6:874 8:42
+N=4 P=8 positions=2326670 edges=2118418 win=2054246 loss=109468 draw=162956 result=DRAW plies=0 firstmoves=3(w0/l0/d3) proof=0 bad=0 time=4.6
+DTM win: 1:2041790 3:10383 5:1744 7:320 9:9
+DTM loss: 2:99135 4:9166 6:1123 8:44
+N=5 P=3 positions=11668 edges=21273 win=11296 loss=372 draw=0 result=FIRST plies=5 firstmoves=6(w2/l4/d0) proof=69 bad=0 time=0.0
+DTM win: 1:10617 3:310 5:316 7:53
+DTM loss: 2:124 4:182 6:59 8:7
+N=5 P=4 positions=591803 edges=1321330 win=561933 loss=26848 draw=3022 result=FIRST plies=17 firstmoves=6(w1/l0/d5) proof=1543 bad=0 time=1.6
+DTM win: 1:524049 3:5258 5:10304 7:3986 9:3100 11:2677 13:3388 15:2057 17:2270 19:1121 21:1118 23:1072 25:571 27:361 29:417 31:142 33:35 35:7
+DTM loss: 2:6280 4:4279 6:2774 8:1637 10:1358 12:2615 14:1612 16:1439 18:1244 20:440 22:965 24:658 26:460 28:453 30:558 32:67 34:9
+N=6 P=3 positions=50275 edges=93800 win=48975 loss=1300 draw=0 result=FIRST plies=5 firstmoves=6(w2/l4/d0) proof=328 bad=0 time=0.1
+DTM win: 1:47289 3:1037 5:613 7:36
+DTM loss: 2:546 4:698 6:50 8:6
+N=6 P=4 positions=5866167 edges=13913916 win=5656526 loss=209473 draw=168 result=FIRST plies=9 firstmoves=6(w3/l3/d0) proof=6884 bad=0 time=33.3
+DTM win: 1:5402021 3:73337 5:114757 7:47734 9:16683 11:1864 13:130
+DTM loss: 2:68702 4:65222 6:50309 8:19000 10:5228 12:928 14:84
+N=5 P=5 positions=13994747 edges=27810608 win=13012991 loss=653794 draw=327962 result=DRAW plies=0 firstmoves=6(w0/l0/d6) proof=0 bad=0 time=61.7
+DTM win: 1:12448691 3:107430 5:110005 7:55096 9:36308 11:21159 13:18835 15:29456 17:20284 19:18722 21:16224 23:12876 25:12049 27:14389 29:13676 31:12068 33:13604 35:10896 37:10388 39:3834 41:1383 43:1686 45:1916 47:921 49:687 51:2706 53:5126 55:3177 57:3103 59:1937 61:1998 63:2361
+DTM loss: 2:293985 4:73861 6:49033 8:27467 10:20872 12:16383 14:23448 16:20265 18:14587 20:11552 22:10433 24:9992 26:10271 28:9562 30:8328 32:8411 34:7553 36:9644 38:5322 40:1504 42:2121 44:1540 46:789 48:785 50:1144 52:4140 54:2625 56:2858 58:1271 60:2145 62:935 63:968

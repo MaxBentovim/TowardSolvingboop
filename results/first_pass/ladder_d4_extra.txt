@@ -1,0 +1,1 @@
+selfplay depth=4 games=60: first 32, second 25, loops 3, unfinished 0; first-player share of decided 56.1%; avg length 52.6 plies; nodes 35196102; 231s

@@ -1,0 +1,36 @@
+eps=0 init_div=8 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 547961  stored 391697  3.6s
+eps=0 init_div=8 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 2868668  stored 2090927  15.9s
+eps=25 init_div=8 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 922752  stored 799665  5.5s
+eps=25 init_div=8 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 3382187  stored 2882063  19.7s
+eps=50 init_div=8 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 969567  stored 860164  6.3s
+eps=50 init_div=8 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 2234750  stored 1900856  13.3s
+eps=100 init_div=8 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 933631  stored 825304  5.9s
+eps=100 init_div=8 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 1337967  stored 1151975  7.6s
+eps=25 init_div=4 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 893308  stored 758162  5.4s
+eps=25 init_div=4 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 2575754  stored 2107458  14.5s
+eps=25 init_div=16 rank=0
+N=6 P=8 depth  9 (first win?): no  nodes 660307  stored 576229  4.4s
+eps=25 init_div=16 rank=0
+N=6 P=8 depth 10 (second win?): no  nodes 3861320  stored 3400542  20.8s
+eps=25 init_div=8 rank=4
+N=6 P=8 depth  9 (first win?): no  nodes 614006  stored 487867  4.5s
+eps=25 init_div=8 rank=4
+N=6 P=8 depth 10 (second win?): no  nodes 3525117  stored 2819736  21.0s
+eps=25 init_div=8 rank=16
+N=6 P=8 depth  9 (first win?): no  nodes 653219  stored 569107  4.7s
+eps=25 init_div=8 rank=16
+N=6 P=8 depth 10 (second win?): no  nodes 2190257  stored 1879873  13.7s
+eps=25 init_div=8 rank=64
+N=6 P=8 depth  9 (first win?): no  nodes 663197  stored 582172  4.5s
+eps=25 init_div=8 rank=64
+N=6 P=8 depth 10 (second win?): no  nodes 2837164  stored 2500886  17.2s

@@ -1,0 +1,3 @@
+positions compared: 1000; kclass found a forced result in 615, open through its depth in 329, out of budget in 56
+exact agreements by result and distance: LOSS 2: 107, LOSS 4: 11, LOSS 6: 33, LOSS 8: 5, WIN 1: 212, WIN 3: 90, WIN 5: 82, WIN 7: 59, WIN 9: 16
+disagreements: 0

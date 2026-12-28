@@ -1,0 +1,5 @@
+N=6 P=8 depth  7 (first win?): no  nodes 19058  stored 16200  0.2s
+N=6 P=8 depth  8 (second win?): no  nodes 99136  stored 86000  0.8s
+N=6 P=8 depth  9 (first win?): no  nodes 922752  stored 799665  5.5s
+N=6 P=8 depth 10 (second win?): no  nodes 3382187  stored 2882063  18.1s
+N=6 P=8 depth 11 (first win?): timed out, nodes 86704128, 300.1s

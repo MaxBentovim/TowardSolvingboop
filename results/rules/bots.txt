@@ -1,0 +1,16 @@
+bga: selfplay depth=2 games=2000: first 952, second 910, loops 138, unfinished 0; first-player share of decided 51.1%; avg length 51.0 plies; nodes 15652175
+  turns ending with both a line and all 8 pieces on the board: 1060 (1.14% of turns), in 845 games (45.4%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 2587 (2.78%)
+bga: selfplay depth=3 games=1000: first 448, second 489, loops 63, unfinished 0; first-player share of decided 47.8%; avg length 47.8 plies; nodes 114303191
+  turns ending with both a line and all 8 pieces on the board: 384 (0.87% of turns), in 317 games (33.8%)
+  of these, turns that took back one piece: 0, of which a line of three stayed on the board after 0
+  turns where some placement led there: 1825 (4.16%)
+rulebook: selfplay depth=2 games=2000: first 940, second 898, loops 162, unfinished 0; first-player share of decided 51.1%; avg length 51.2 plies; nodes 15955600
+  turns ending with both a line and all 8 pieces on the board: 1180 (1.28% of turns), in 867 games (47.2%)
+  of these, turns that took back one piece: 259, of which a line of three stayed on the board after 64
+  turns where some placement led there: 2452 (2.66%)
+rulebook: selfplay depth=3 games=1000: first 497, second 451, loops 52, unfinished 0; first-player share of decided 52.4%; avg length 47.0 plies; nodes 123610464
+  turns ending with both a line and all 8 pieces on the board: 830 (1.90% of turns), in 490 games (51.7%)
+  of these, turns that took back one piece: 558, of which a line of three stayed on the board after 413
+  turns where some placement led there: 1759 (4.03%)

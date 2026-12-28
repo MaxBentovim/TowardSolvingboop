@@ -1,0 +1,12 @@
+N=5 P=3 first placement kitten on a5: first player loses in 18
+N=5 P=3 first placement kitten on b5: first player loses in 18
+N=5 P=3 first placement kitten on c5: first player loses in 16
+N=5 P=3 first placement kitten on b4: first player wins in 17
+N=5 P=3 first placement kitten on c4: first player loses in 16
+N=5 P=3 first placement kitten on c3: first player wins in 15
+N=6 P=3 first placement kitten on a6: first player loses in 12
+N=6 P=3 first placement kitten on b6: first player loses in 12
+N=6 P=3 first placement kitten on c6: first player loses in 12
+N=6 P=3 first placement kitten on b5: first player wins in 13
+N=6 P=3 first placement kitten on c5: first player loses in 14
+N=6 P=3 first placement kitten on c4: first player wins in 11

@@ -1,0 +1,16 @@
+N=6 P=8 depth  1 (first win?): no  nodes 1 (+1)  0.0s
+N=6 P=8 depth  2 (second win?): no  nodes 3 (+2)  0.0s
+N=6 P=8 depth  3 (first win?): no  nodes 46 (+43)  0.0s
+N=6 P=8 depth  4 (second win?): no  nodes 101 (+55)  0.0s
+N=6 P=8 depth  5 (first win?): no  nodes 468 (+367)  0.0s
+N=6 P=8 depth  6 (second win?): no  nodes 1984 (+1516)  0.0s
+N=6 P=8 depth  7 (first win?): no  nodes 6361 (+4377)  0.0s
+N=6 P=8 depth  8 (second win?): no  nodes 24819 (+18458)  0.1s
+N=6 P=8 depth  9 (first win?): no  nodes 78952 (+54133)  0.4s
+N=6 P=8 depth 10 (second win?): no  nodes 213696 (+134744)  1.0s
+N=6 P=8 depth 11 (first win?): no  nodes 727698 (+514002)  3.5s
+N=6 P=8 depth 12 (second win?): no  nodes 1830268 (+1102570)  7.8s
+N=6 P=8 depth 13 (first win?): no  nodes 6090956 (+4260688)  25.8s
+N=6 P=8 depth 14 (second win?): no  nodes 12383671 (+6292715)  54.4s
+N=6 P=8 depth 15 (first win?): no  nodes 59230004 (+46846333)  324.5s
+RESULT N=6 P=8 unresolved plies=0 nodes=59230004 ttstores=20235156 time=324.5

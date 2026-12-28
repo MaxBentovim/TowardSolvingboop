@@ -1,0 +1,7 @@
+selfplay depth=1 games=2000: first 980, second 998, loops 22, unfinished 0; first-player share of decided 49.5%; avg length 58.2 plies; nodes 5270174; 18s
+selfplay depth=2 games=2000: first 952, second 910, loops 138, unfinished 0; first-player share of decided 51.1%; avg length 51.0 plies; nodes 15652175; 103s
+selfplay depth=3 games=1000: first 448, second 489, loops 63, unfinished 0; first-player share of decided 47.8%; avg length 47.8 plies; nodes 114303191; 529s
+match depth 2 vs depth 1, 400 games: 385-8 (others 7), 8s
+match depth 3 vs depth 2, 300 games: 278-13 (others 9), 70s
+selfplay depth=4 games=200: first 98, second 86, loops 16, unfinished 0; first-player share of decided 53.3%; avg length 48.8 plies; nodes 107609667; 685s
+match depth 4 vs depth 3, 60 games: 55-5 (others 0), 119s

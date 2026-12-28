@@ -1,0 +1,292 @@
+retro N=3 P=3: 10856 candidate positions in 16 layers, 10 coupled pairs; index built in 0.0s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 1423, candidates 219, win 96 loss 0 draw 123, longest win 15 loss 0
+  layer (0,1): raw ranks 3844, candidates 548, win 45 loss 150 draw 353, longest win 11 loss 14
+  layer (0,2): raw ranks 3844, candidates 548, win 0 loss 415 draw 133, longest win 0 loss 14
+  layer (0,3): raw ranks 1423, candidates 219, win 0 loss 204 draw 15, longest win 0 loss 8
+  layer (1,0): raw ranks 3844, candidates 548, win 539 loss 0 draw 9, longest win 13 loss 0
+  layer (1,1): raw ranks 10369, candidates 1399, win 290 loss 0 draw 1109, longest win 13 loss 0
+  layer (1,2): raw ranks 10369, candidates 1399, win 0 loss 112 draw 1287, longest win 0 loss 14
+  layer (1,3): raw ranks 3844, candidates 548, win 0 loss 374 draw 174, longest win 0 loss 10
+  layer (2,0): raw ranks 3844, candidates 548, win 548 loss 0 draw 0, longest win 7 loss 0
+  layer (2,1): raw ranks 10369, candidates 1399, win 1330 loss 0 draw 69, longest win 13 loss 0
+  layer (2,2): raw ranks 10369, candidates 1399, win 298 loss 0 draw 1101, longest win 5 loss 0
+  layer (2,3): raw ranks 3844, candidates 548, win 0 loss 112 draw 436, longest win 0 loss 4
+  layer (3,0): raw ranks 1423, candidates 219, win 219 loss 0 draw 0, longest win 5 loss 0
+  layer (3,1): raw ranks 3844, candidates 548, win 548 loss 0 draw 0, longest win 9 loss 0
+  layer (3,2): raw ranks 3844, candidates 548, win 424 loss 0 draw 124, longest win 5 loss 0
+  layer (3,3): raw ranks 1423, candidates 219, win 153 loss 0 draw 66, longest win 1 loss 0
+pairs, in the order solved:
+  pair {3,3}: candidates 219, passes 2 (last pass 2), evaluations 285 (1.30 per candidate), successor lookups 860, 0.0s; win 153 loss 0 draw 66, longest win 1 loss 0
+  pair {2,3}: candidates 1096, passes 6 (last pass 6), evaluations 4054 (3.70 per candidate), successor lookups 37247, 0.0s; win 424 loss 112 draw 560, longest win 5 loss 4
+  pair {2,2}: candidates 1399, passes 5 (last pass 6), evaluations 6127 (4.38 per candidate), successor lookups 69694, 0.0s; win 298 loss 0 draw 1101, longest win 5 loss 0
+  pair {1,3}: candidates 1096, passes 11 (last pass 11), evaluations 3825 (3.49 per candidate), successor lookups 35906, 0.0s; win 548 loss 374 draw 174, longest win 9 loss 10
+  pair {1,2}: candidates 2798, passes 14 (last pass 15), evaluations 22470 (8.03 per candidate), successor lookups 245326, 0.0s; win 1330 loss 112 draw 1356, longest win 13 loss 14
+  pair {0,3}: candidates 438, passes 6 (last pass 6), evaluations 936 (2.14 per candidate), successor lookups 6924, 0.0s; win 219 loss 204 draw 15, longest win 5 loss 8
+  pair {1,1}: candidates 1399, passes 11 (last pass 14), evaluations 14245 (10.18 per candidate), successor lookups 152709, 0.0s; win 290 loss 0 draw 1109, longest win 13 loss 0
+  pair {0,2}: candidates 1096, passes 9 (last pass 9), evaluations 4966 (4.53 per candidate), successor lookups 49896, 0.0s; win 548 loss 415 draw 133, longest win 7 loss 14
+  pair {0,1}: candidates 1096, passes 13 (last pass 15), evaluations 9234 (8.43 per candidate), successor lookups 90042, 0.0s; win 584 loss 150 draw 362, longest win 13 loss 14
+  pair {0,0}: candidates 219, passes 9 (last pass 16), evaluations 1708 (7.80 per candidate), successor lookups 15400, 0.0s; win 96 loss 0 draw 123, longest win 15 loss 0
+solve: 67850 evaluations, 704004 successor lookups, 0.2s with 2 threads
+all candidates: win 4490 loss 1367 draw 4999
+all candidates DTM win: 1:1082 3:1520 5:249 7:810 9:389 11:265 13:116 15:59
+all candidates DTM loss: 2:487 4:150 6:194 8:211 10:162 12:87 14:76
+check: 10856 positions, 103990 successor lookups, bad=0, 0.0s
+final stage (layer (3,3), every position):
+N=3 P=3 positions=219 edges=326 win=153 loss=0 draw=66 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:153
+DTM loss:
+reachable from the empty board (0.1s):
+N=3 P=3 positions=4463 edges=32805 win=1701 loss=597 draw=2165 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:524 3:530 5:111 7:287 9:167 11:41 13:36 15:5
+DTM loss: 2:213 4:63 6:120 8:81 10:51 12:48 14:21
+distinct successors: 32805 of positions without a win in one (edges above), 1299 of positions with one, 34104 in all
+retro N=3 P=4: 158793 candidate positions in 25 layers, 15 coupled pairs; index built in 0.1s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 6799, candidates 971, win 229 loss 4 draw 738, longest win 13 loss 14
+  layer (0,1): raw ranks 22828, candidates 3072, win 0 loss 52 draw 3020, longest win 0 loss 20
+  layer (0,2): raw ranks 32188, candidates 4286, win 0 loss 1732 draw 2554, longest win 0 loss 18
+  layer (0,3): raw ranks 22828, candidates 3016, win 0 loss 1532 draw 1484, longest win 0 loss 12
+  layer (0,4): raw ranks 6799, candidates 915, win 0 loss 611 draw 304, longest win 0 loss 10
+  layer (1,0): raw ranks 22828, candidates 3072, win 1507 loss 0 draw 1565, longest win 19 loss 0
+  layer (1,1): raw ranks 76225, candidates 9907, win 0 loss 0 draw 9907, longest win 0 loss 0
+  layer (1,2): raw ranks 107257, candidates 13865, win 0 loss 54 draw 13811, longest win 0 loss 16
+  layer (1,3): raw ranks 76225, candidates 9747, win 0 loss 928 draw 8819, longest win 0 loss 14
+  layer (1,4): raw ranks 22828, candidates 2912, win 0 loss 926 draw 1986, longest win 0 loss 6
+  layer (2,0): raw ranks 32188, candidates 4286, win 4103 loss 0 draw 183, longest win 19 loss 0
+  layer (2,1): raw ranks 107257, candidates 13865, win 1217 loss 0 draw 12648, longest win 17 loss 0
+  layer (2,2): raw ranks 150805, candidates 19407, win 268 loss 2 draw 19137, longest win 9 loss 8
+  layer (2,3): raw ranks 107257, candidates 13644, win 28 loss 373 draw 13243, longest win 3 loss 6
+  layer (2,4): raw ranks 32188, candidates 4065, win 0 loss 726 draw 3339, longest win 0 loss 4
+  layer (3,0): raw ranks 22828, candidates 3072, win 3037 loss 0 draw 35, longest win 11 loss 0
+  layer (3,1): raw ranks 76225, candidates 9907, win 3808 loss 0 draw 6099, longest win 13 loss 0
+  layer (3,2): raw ranks 107257, candidates 13865, win 3175 loss 0 draw 10690, longest win 7 loss 0
+  layer (3,3): raw ranks 76225, candidates 9747, win 1691 loss 63 draw 7993, longest win 5 loss 4
+  layer (3,4): raw ranks 22828, candidates 2912, win 449 loss 214 draw 2249, longest win 3 loss 4
+  layer (4,0): raw ranks 6799, candidates 971, win 969 loss 0 draw 2, longest win 9 loss 0
+  layer (4,1): raw ranks 22828, candidates 3072, win 2070 loss 0 draw 1002, longest win 7 loss 0
+  layer (4,2): raw ranks 32188, candidates 4286, win 2540 loss 0 draw 1746, longest win 5 loss 0
+  layer (4,3): raw ranks 22828, candidates 3016, win 1709 loss 0 draw 1307, longest win 3 loss 0
+  layer (4,4): raw ranks 6799, candidates 915, win 523 loss 8 draw 384, longest win 1 loss 2
+pairs, in the order solved:
+  pair {4,4}: candidates 915, passes 3 (last pass 3), evaluations 1691 (1.85 per candidate), successor lookups 5803, 0.0s; win 523 loss 8 draw 384, longest win 1 loss 2
+  pair {3,4}: candidates 5928, passes 5 (last pass 5), evaluations 20356 (3.43 per candidate), successor lookups 119183, 0.0s; win 2158 loss 214 draw 3556, longest win 3 loss 4
+  pair {3,3}: candidates 9747, passes 6 (last pass 6), evaluations 50011 (5.13 per candidate), successor lookups 346390, 0.1s; win 1691 loss 63 draw 7993, longest win 5 loss 4
+  pair {2,4}: candidates 8351, passes 7 (last pass 7), evaluations 39468 (4.73 per candidate), successor lookups 251603, 0.1s; win 2540 loss 726 draw 5085, longest win 5 loss 4
+  pair {2,3}: candidates 27509, passes 9 (last pass 9), evaluations 219229 (7.97 per candidate), successor lookups 1547362, 0.3s; win 3203 loss 373 draw 23933, longest win 7 loss 6
+  pair {1,4}: candidates 5984, passes 9 (last pass 9), evaluations 31228 (5.22 per candidate), successor lookups 196626, 0.0s; win 2070 loss 926 draw 2988, longest win 7 loss 6
+  pair {2,2}: candidates 19407, passes 10 (last pass 10), evaluations 190105 (9.80 per candidate), successor lookups 1352842, 0.3s; win 268 loss 2 draw 19137, longest win 9 loss 8
+  pair {1,3}: candidates 19654, passes 15 (last pass 15), evaluations 232814 (11.85 per candidate), successor lookups 1578612, 0.3s; win 3808 loss 928 draw 14918, longest win 13 loss 14
+  pair {0,4}: candidates 1886, passes 11 (last pass 11), evaluations 6513 (3.45 per candidate), successor lookups 34933, 0.0s; win 969 loss 611 draw 306, longest win 9 loss 10
+  pair {1,2}: candidates 27730, passes 19 (last pass 19), evaluations 506562 (18.27 per candidate), successor lookups 3477073, 0.6s; win 1217 loss 54 draw 26459, longest win 17 loss 16
+  pair {0,3}: candidates 6088, passes 13 (last pass 13), evaluations 36738 (6.03 per candidate), successor lookups 221222, 0.1s; win 3037 loss 1532 draw 1519, longest win 11 loss 12
+  pair {1,1}: candidates 9907, passes 2 (last pass 2), evaluations 19731 (1.99 per candidate), successor lookups 131415, 0.0s; win 0 loss 0 draw 9907, longest win 0 loss 0
+  pair {0,2}: candidates 8572, passes 20 (last pass 20), evaluations 110746 (12.92 per candidate), successor lookups 689185, 0.2s; win 4103 loss 1732 draw 2737, longest win 19 loss 18
+  pair {0,1}: candidates 6144, passes 18 (last pass 21), evaluations 94604 (15.40 per candidate), successor lookups 574144, 0.1s; win 1507 loss 52 draw 4585, longest win 19 loss 20
+  pair {0,0}: candidates 971, passes 7 (last pass 15), evaluations 5667 (5.84 per candidate), successor lookups 32154, 0.0s; win 229 loss 4 draw 738, longest win 13 loss 14
+solve: 1565463 evaluations, 10558547 successor lookups, 2.2s with 2 threads
+all candidates: win 27323 loss 7225 draw 124245
+all candidates DTM win: 1:12473 3:4521 5:1895 7:1840 9:2411 11:1758 13:511 15:792 17:1082 19:40
+all candidates DTM loss: 2:2488 4:1159 6:706 8:517 10:593 12:306 14:460 16:638 18:357 20:1
+check: 158793 positions, 997647 successor lookups, bad=0, 0.2s
+final stage (layer (4,4), every position):
+N=3 P=4 positions=915 edges=1642 win=523 loss=8 draw=384 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:523
+DTM loss: 2:8
+reachable from the empty board (0.1s):
+N=3 P=4 positions=24 edges=108 win=0 loss=0 draw=24 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win:
+DTM loss:
+distinct successors: 108 of positions without a win in one (edges above), 0 of positions with one, 108 in all
+retro N=4 P=3: 111772 candidate positions in 16 layers, 10 coupled pairs; index built in 0.0s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 14793, candidates 1933, win 1503 loss 18 draw 412, longest win 13 loss 20
+  layer (0,1): raw ranks 42169, candidates 5398, win 998 loss 1860 draw 2540, longest win 21 loss 26
+  layer (0,2): raw ranks 42169, candidates 5398, win 252 loss 4100 draw 1046, longest win 21 loss 16
+  layer (0,3): raw ranks 14793, candidates 1933, win 0 loss 1861 draw 72, longest win 0 loss 10
+  layer (1,0): raw ranks 42169, candidates 5398, win 5397 loss 0 draw 1, longest win 21 loss 0
+  layer (1,1): raw ranks 120185, candidates 15214, win 12652 loss 73 draw 2489, longest win 25 loss 24
+  layer (1,2): raw ranks 120185, candidates 15214, win 1582 loss 3220 draw 10412, longest win 21 loss 22
+  layer (1,3): raw ranks 42169, candidates 5398, win 0 loss 4957 draw 441, longest win 0 loss 20
+  layer (2,0): raw ranks 42169, candidates 5398, win 5398 loss 0 draw 0, longest win 9 loss 0
+  layer (2,1): raw ranks 120185, candidates 15214, win 15169 loss 0 draw 45, longest win 23 loss 0
+  layer (2,2): raw ranks 120185, candidates 15214, win 12690 loss 75 draw 2449, longest win 21 loss 22
+  layer (2,3): raw ranks 42169, candidates 5398, win 86 loss 2369 draw 2943, longest win 3 loss 20
+  layer (3,0): raw ranks 14793, candidates 1933, win 1933 loss 0 draw 0, longest win 7 loss 0
+  layer (3,1): raw ranks 42169, candidates 5398, win 5398 loss 0 draw 0, longest win 11 loss 0
+  layer (3,2): raw ranks 42169, candidates 5398, win 5375 loss 0 draw 23, longest win 19 loss 0
+  layer (3,3): raw ranks 14793, candidates 1933, win 1663 loss 14 draw 256, longest win 3 loss 2
+pairs, in the order solved:
+  pair {3,3}: candidates 1933, passes 4 (last pass 4), evaluations 2735 (1.41 per candidate), successor lookups 14336, 0.0s; win 1663 loss 14 draw 256, longest win 3 loss 2
+  pair {2,3}: candidates 10796, passes 21 (last pass 21), evaluations 54773 (5.07 per candidate), successor lookups 1393251, 0.2s; win 5461 loss 2369 draw 2966, longest win 19 loss 20
+  pair {2,2}: candidates 15214, passes 21 (last pass 22), evaluations 116869 (7.68 per candidate), successor lookups 3303986, 0.4s; win 12690 loss 75 draw 2449, longest win 21 loss 22
+  pair {1,3}: candidates 10796, passes 11 (last pass 11), evaluations 27322 (2.53 per candidate), successor lookups 632171, 0.1s; win 5398 loss 4957 draw 441, longest win 11 loss 20
+  pair {1,2}: candidates 30428, passes 23 (last pass 24), evaluations 168120 (5.53 per candidate), successor lookups 4984788, 0.6s; win 16751 loss 3220 draw 10457, longest win 23 loss 22
+  pair {0,3}: candidates 3866, passes 6 (last pass 6), evaluations 6710 (1.74 per candidate), successor lookups 125359, 0.0s; win 1933 loss 1861 draw 72, longest win 7 loss 10
+  pair {1,1}: candidates 15214, passes 23 (last pass 26), evaluations 117021 (7.69 per candidate), successor lookups 3267512, 0.4s; win 12652 loss 73 draw 2489, longest win 25 loss 24
+  pair {0,2}: candidates 10796, passes 9 (last pass 9), evaluations 43113 (3.99 per candidate), successor lookups 1190439, 0.2s; win 5650 loss 4100 draw 1046, longest win 21 loss 16
+  pair {0,1}: candidates 10796, passes 13 (last pass 15), evaluations 54327 (5.03 per candidate), successor lookups 1493583, 0.2s; win 6395 loss 1860 draw 2541, longest win 21 loss 26
+  pair {0,0}: candidates 1933, passes 11 (last pass 14), evaluations 14821 (7.67 per candidate), successor lookups 379140, 0.1s; win 1503 loss 18 draw 412, longest win 13 loss 20
+solve: 605811 evaluations, 16784565 successor lookups, 2.2s with 2 threads
+all candidates: win 70096 loss 18547 draw 23129
+all candidates DTM win: 1:12552 3:19721 5:14574 7:6856 9:7005 11:4886 13:2620 15:484 17:288 19:495 21:569 23:43 25:3
+all candidates DTM loss: 2:6316 4:1427 6:2130 8:2812 10:2713 12:1766 14:590 16:175 18:191 20:279 22:105 24:4 26:39
+check: 111772 positions, 2895534 successor lookups, bad=0, 0.5s
+final stage (layer (3,3), every position):
+N=4 P=3 positions=1933 edges=3337 win=1663 loss=14 draw=256 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:1653 3:10
+DTM loss: 2:14
+reachable from the empty board (0.5s):
+N=4 P=3 positions=83594 edges=1769295 win=51622 loss=14010 draw=17962 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:10249 3:12831 5:11082 7:5203 9:5483 11:3501 13:1873 15:332 17:239 19:404 21:396 23:26 25:3
+DTM loss: 2:4823 4:993 6:1582 8:2260 10:2157 12:1204 14:425 16:143 18:173 20:178 22:52 24:1 26:19
+distinct successors: 1769295 of positions without a win in one (edges above), 33974 of positions with one, 1803269 in all
+retro N=4 P=4: 7695047 candidate positions in 25 layers, 15 coupled pairs; index built in 1.5s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 277993, candidates 35095, win 15658 loss 165 draw 19272, longest win 37 loss 34
+  layer (0,1): raw ranks 1035049, candidates 130035, win 30614 loss 10132 draw 89289, longest win 27 loss 36
+  layer (0,2): raw ranks 1514809, candidates 190150, win 9 loss 88387 draw 101754, longest win 21 loss 32
+  layer (0,3): raw ranks 1035049, candidates 128880, win 0 loss 74364 draw 54516, longest win 0 loss 26
+  layer (0,4): raw ranks 277993, candidates 33940, win 0 loss 30396 draw 3544, longest win 0 loss 20
+  layer (1,0): raw ranks 1035049, candidates 130035, win 110268 loss 14 draw 19753, longest win 35 loss 28
+  layer (1,1): raw ranks 3852025, candidates 482726, win 320587 loss 2540 draw 159599, longest win 29 loss 28
+  layer (1,2): raw ranks 5636585, candidates 706051, win 43348 loss 87307 draw 575396, longest win 31 loss 32
+  layer (1,3): raw ranks 3852025, candidates 478473, win 0 loss 166813 draw 311660, longest win 0 loss 30
+  layer (1,4): raw ranks 1035049, candidates 125782, win 0 loss 105848 draw 19934, longest win 0 loss 22
+  layer (2,0): raw ranks 1514809, candidates 190150, win 187764 loss 0 draw 2386, longest win 27 loss 0
+  layer (2,1): raw ranks 5636585, candidates 706051, win 656991 loss 4 draw 49056, longest win 31 loss 20
+  layer (2,2): raw ranks 8247425, candidates 1032733, win 304366 loss 437 draw 727930, longest win 33 loss 30
+  layer (2,3): raw ranks 5636585, candidates 699840, win 7451 loss 48236 draw 644153, longest win 13 loss 32
+  layer (2,4): raw ranks 1514809, candidates 183939, win 0 loss 100761 draw 83178, longest win 0 loss 22
+  layer (3,0): raw ranks 1035049, candidates 130035, win 129871 loss 0 draw 164, longest win 21 loss 0
+  layer (3,1): raw ranks 3852025, candidates 482726, win 478988 loss 0 draw 3738, longest win 29 loss 0
+  layer (3,2): raw ranks 5636585, candidates 706051, win 587349 loss 0 draw 118702, longest win 33 loss 0
+  layer (3,3): raw ranks 3852025, candidates 478473, win 167351 loss 4754 draw 306368, longest win 13 loss 12
+  layer (3,4): raw ranks 1035049, candidates 125782, win 22479 loss 24414 draw 78889, longest win 3 loss 12
+  layer (4,0): raw ranks 277993, candidates 35095, win 35091 loss 0 draw 4, longest win 11 loss 0
+  layer (4,1): raw ranks 1035049, candidates 130035, win 129994 loss 0 draw 41, longest win 19 loss 0
+  layer (4,2): raw ranks 1514809, candidates 190150, win 189413 loss 0 draw 737, longest win 21 loss 0
+  layer (4,3): raw ranks 1035049, candidates 128880, win 109909 loss 0 draw 18971, longest win 13 loss 0
+  layer (4,4): raw ranks 277993, candidates 33940, win 27638 loss 215 draw 6087, longest win 3 loss 2
+pairs, in the order solved:
+  pair {4,4}: candidates 33940, passes 4 (last pass 4), evaluations 52362 (1.54 per candidate), successor lookups 284011, 0.1s; win 27638 loss 215 draw 6087, longest win 3 loss 2
+  pair {3,4}: candidates 254662, passes 14 (last pass 14), evaluations 1560680 (6.13 per candidate), successor lookups 31974343, 3.9s; win 132388 loss 24414 draw 97860, longest win 13 loss 12
+  pair {3,3}: candidates 478473, passes 14 (last pass 14), evaluations 4691105 (9.80 per candidate), successor lookups 118673766, 15.1s; win 167351 loss 4754 draw 306368, longest win 13 loss 12
+  pair {2,4}: candidates 374089, passes 24 (last pass 24), evaluations 2046842 (5.47 per candidate), successor lookups 47445538, 7.7s; win 189413 loss 100761 draw 83915, longest win 21 loss 22
+  pair {2,3}: candidates 1405891, passes 34 (last pass 34), evaluations 27017701 (19.22 per candidate), successor lookups 697618890, 76.8s; win 594800 loss 48236 draw 762855, longest win 33 loss 32
+  pair {1,4}: candidates 255817, passes 22 (last pass 22), evaluations 731080 (2.86 per candidate), successor lookups 15398157, 1.8s; win 129994 loss 105848 draw 19975, longest win 19 loss 22
+  pair {2,2}: candidates 1032733, passes 34 (last pass 34), evaluations 28284358 (27.39 per candidate), successor lookups 756640679, 82.0s; win 304366 loss 437 draw 727930, longest win 33 loss 30
+  pair {1,3}: candidates 961199, passes 31 (last pass 31), evaluations 6353867 (6.61 per candidate), successor lookups 163201528, 18.5s; win 478988 loss 166813 draw 315398, longest win 29 loss 30
+  pair {0,4}: candidates 69035, passes 9 (last pass 9), evaluations 127696 (1.85 per candidate), successor lookups 2040732, 0.3s; win 35091 loss 30396 draw 3548, longest win 11 loss 20
+  pair {1,2}: candidates 1412102, passes 33 (last pass 33), evaluations 20780262 (14.72 per candidate), successor lookups 543698575, 62.9s; win 700339 loss 87311 draw 624452, longest win 31 loss 32
+  pair {0,3}: candidates 258915, passes 12 (last pass 12), evaluations 1050127 (4.06 per candidate), successor lookups 23880477, 3.9s; win 129871 loss 74364 draw 54680, longest win 21 loss 26
+  pair {1,1}: candidates 482726, passes 27 (last pass 31), evaluations 7496470 (15.53 per candidate), successor lookups 184084330, 27.0s; win 320587 loss 2540 draw 159599, longest win 29 loss 28
+  pair {0,2}: candidates 380300, passes 26 (last pass 26), evaluations 2974268 (7.82 per candidate), successor lookups 71872694, 9.4s; win 187773 loss 88387 draw 104140, longest win 27 loss 32
+  pair {0,1}: candidates 260070, passes 34 (last pass 37), evaluations 4512249 (17.35 per candidate), successor lookups 100683065, 12.5s; win 140882 loss 10146 draw 109042, longest win 35 loss 36
+  pair {0,0}: candidates 35095, passes 32 (last pass 38), evaluations 734318 (20.92 per candidate), successor lookups 15699908, 2.4s; win 15658 loss 165 draw 19272, longest win 37 loss 34
+solve: 108413385 evaluations, 2773196693 successor lookups, 324.2s with 2 threads
+all candidates: win 3555139 loss 744787 draw 3395121
+all candidates DTM win: 1:759141 3:681290 5:517692 7:362745 9:277596 11:261070 13:195487 15:116723 17:182451 19:115752 21:45415 23:19047 25:10107 27:5425 29:3280 31:1198 33:314 35:404 37:2
+all candidates DTM loss: 2:223311 4:79906 6:70449 8:75030 10:70462 12:47714 14:39231 16:42991 18:45321 20:24362 22:14727 24:5244 26:3149 28:2113 30:482 32:88 34:204 36:3
+check: 7695047 positions, 182135340 successor lookups, bad=0, 31.7s
+final stage (layer (4,4), every position):
+N=4 P=4 positions=33940 edges=69707 win=27638 loss=215 draw=6087 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:27637 3:1
+DTM loss: 2:215
+reachable from the empty board (24.5s):
+N=4 P=4 positions=5478914 edges=116404972 win=2462929 loss=551379 draw=2464606 result=DRAW plies=0 firstmoves=3(w0/l0/d3)
+DTM win: 1:587919 3:431188 5:356448 7:259907 9:199828 11:157726 13:120872 15:79029 17:129209 19:82929 21:32336 23:12587 25:7108 27:3676 29:1582 31:386 33:112 35:87
+DTM loss: 2:171510 4:58952 6:53942 8:52528 10:53523 12:32162 14:28091 16:33602 18:32936 20:15968 22:10457 24:3620 26:2283 28:1354 30:288 32:57 34:103 36:3
+distinct successors: 116404972 of positions without a win in one (edges above), 7441549 of positions with one, 123846521 in all
+retro N=5 P=3: 704148 candidate positions in 16 layers, 10 coupled pairs; index built in 0.2s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 90951, candidates 11668, win 11212 loss 456 draw 0, longest win 17 loss 18
+  layer (0,1): raw ranks 264676, candidates 33608, win 17836 loss 15769 draw 3, longest win 15 loss 14
+  layer (0,2): raw ranks 264676, candidates 33608, win 1000 loss 32607 draw 1, longest win 11 loss 10
+  layer (0,3): raw ranks 90951, candidates 11668, win 0 loss 11668 draw 0, longest win 0 loss 8
+  layer (1,0): raw ranks 264676, candidates 33608, win 33604 loss 4 draw 0, longest win 13 loss 14
+  layer (1,1): raw ranks 770201, candidates 97153, win 94176 loss 2950 draw 27, longest win 13 loss 12
+  layer (1,2): raw ranks 770201, candidates 97153, win 56059 loss 40174 draw 920, longest win 11 loss 12
+  layer (1,3): raw ranks 264676, candidates 33608, win 634 loss 32974 draw 0, longest win 7 loss 8
+  layer (2,0): raw ranks 264676, candidates 33608, win 33608 loss 0 draw 0, longest win 9 loss 0
+  layer (2,1): raw ranks 770201, candidates 97153, win 97078 loss 66 draw 9, longest win 11 loss 10
+  layer (2,2): raw ranks 770201, candidates 97153, win 91571 loss 5491 draw 91, longest win 11 loss 10
+  layer (2,3): raw ranks 264676, candidates 33608, win 13369 loss 20239 draw 0, longest win 9 loss 8
+  layer (3,0): raw ranks 90951, candidates 11668, win 11668 loss 0 draw 0, longest win 5 loss 0
+  layer (3,1): raw ranks 264676, candidates 33608, win 33608 loss 0 draw 0, longest win 7 loss 0
+  layer (3,2): raw ranks 264676, candidates 33608, win 33595 loss 13 draw 0, longest win 7 loss 6
+  layer (3,3): raw ranks 90951, candidates 11668, win 11296 loss 372 draw 0, longest win 7 loss 8
+pairs, in the order solved:
+  pair {3,3}: candidates 11668, passes 9 (last pass 9), evaluations 14635 (1.25 per candidate), successor lookups 89119, 0.0s; win 11296 loss 372 draw 0, longest win 7 loss 8
+  pair {2,3}: candidates 67216, passes 9 (last pass 9), evaluations 151254 (2.25 per candidate), successor lookups 6310374, 0.7s; win 46964 loss 20252 draw 0, longest win 9 loss 8
+  pair {2,2}: candidates 97153, passes 11 (last pass 12), evaluations 312976 (3.22 per candidate), successor lookups 17419737, 1.8s; win 91571 loss 5491 draw 91, longest win 11 loss 10
+  pair {1,3}: candidates 67216, passes 9 (last pass 9), evaluations 135451 (2.02 per candidate), successor lookups 5588219, 0.6s; win 34242 loss 32974 draw 0, longest win 7 loss 8
+  pair {1,2}: candidates 194306, passes 10 (last pass 11), evaluations 752435 (3.87 per candidate), successor lookups 42323935, 4.3s; win 153137 loss 40240 draw 929, longest win 11 loss 12
+  pair {0,3}: candidates 23336, passes 6 (last pass 6), evaluations 29673 (1.27 per candidate), successor lookups 900607, 0.1s; win 11668 loss 11668 draw 0, longest win 5 loss 8
+  pair {1,1}: candidates 97153, passes 10 (last pass 13), evaluations 290554 (2.99 per candidate), successor lookups 16073251, 1.7s; win 94176 loss 2950 draw 27, longest win 13 loss 12
+  pair {0,2}: candidates 67216, passes 9 (last pass 9), evaluations 245718 (3.66 per candidate), successor lookups 13180260, 1.3s; win 34608 loss 32607 draw 1, longest win 11 loss 10
+  pair {0,1}: candidates 67216, passes 10 (last pass 12), evaluations 292040 (4.34 per candidate), successor lookups 15589288, 1.8s; win 51440 loss 15773 draw 3, longest win 15 loss 14
+  pair {0,0}: candidates 11668, passes 17 (last pass 19), evaluations 72487 (6.21 per candidate), successor lookups 3641868, 0.5s; win 11212 loss 456 draw 0, longest win 17 loss 18
+solve: 2297223 evaluations, 121116658 successor lookups, 12.8s with 2 threads
+all candidates: win 540314 loss 162783 draw 1051
+all candidates DTM win: 1:82486 3:157658 5:172634 7:87505 9:29775 11:8565 13:1411 15:227 17:53
+all candidates DTM loss: 2:44299 4:27146 6:45607 8:32030 10:11593 12:1784 14:258 16:59 18:7
+check: 704148 positions, 34692250 successor lookups, bad=0, 5.6s
+final stage (layer (3,3), every position):
+N=5 P=3 positions=11668 edges=21273 win=11296 loss=372 draw=0 result=FIRST plies=5 firstmoves=6(w2/l4/d0)
+DTM win: 1:10617 3:310 5:316 7:53
+DTM loss: 2:124 4:182 6:59 8:7
+reachable from the empty board (4.7s):
+N=5 P=3 positions=585981 edges=22408924 win=446586 loss=138411 draw=984 result=FIRST plies=15 firstmoves=6(w2/l4/d0)
+DTM win: 1:72878 3:125912 5:145943 7:72478 9:21278 11:6955 13:971 15:153 17:18
+DTM loss: 2:37558 4:23278 6:40455 8:26318 10:9127 12:1470 14:166 16:37 18:2
+distinct successors: 22408924 of positions without a win in one (edges above), 232958 of positions with one, 22641882 in all
+retro N=6 P=3: 3106576 candidate positions in 16 layers, 10 coupled pairs; index built in 0.5s
+rules: the line first (bga)
+layers (a,b) = cat totals of the player to move and of the opponent:
+  layer (0,0): raw ranks 398863, candidates 50275, win 47995 loss 2280 draw 0, longest win 15 loss 14
+  layer (0,1): raw ranks 1172539, candidates 147226, win 101604 loss 45622 draw 0, longest win 11 loss 12
+  layer (0,2): raw ranks 1172539, candidates 147226, win 21158 loss 126068 draw 0, longest win 9 loss 10
+  layer (0,3): raw ranks 398863, candidates 50275, win 0 loss 50275 draw 0, longest win 0 loss 6
+  layer (1,0): raw ranks 1172539, candidates 147226, win 146890 loss 336 draw 0, longest win 13 loss 10
+  layer (1,1): raw ranks 3446875, candidates 431917, win 408990 loss 22927 draw 0, longest win 11 loss 12
+  layer (1,2): raw ranks 3446875, candidates 431917, win 251662 loss 180255 draw 0, longest win 11 loss 12
+  layer (1,3): raw ranks 1172539, candidates 147226, win 3462 loss 143764 draw 0, longest win 7 loss 8
+  layer (2,0): raw ranks 1172539, candidates 147226, win 147226 loss 0 draw 0, longest win 7 loss 0
+  layer (2,1): raw ranks 3446875, candidates 431917, win 430953 loss 964 draw 0, longest win 11 loss 8
+  layer (2,2): raw ranks 3446875, candidates 431917, win 401639 loss 30278 draw 0, longest win 11 loss 10
+  layer (2,3): raw ranks 1172539, candidates 147226, win 54136 loss 93090 draw 0, longest win 9 loss 8
+  layer (3,0): raw ranks 398863, candidates 50275, win 50275 loss 0 draw 0, longest win 5 loss 0
+  layer (3,1): raw ranks 1172539, candidates 147226, win 147226 loss 0 draw 0, longest win 5 loss 0
+  layer (3,2): raw ranks 1172539, candidates 147226, win 147102 loss 124 draw 0, longest win 7 loss 6
+  layer (3,3): raw ranks 398863, candidates 50275, win 48975 loss 1300 draw 0, longest win 7 loss 8
+pairs, in the order solved:
+  pair {3,3}: candidates 50275, passes 9 (last pass 9), evaluations 57085 (1.14 per candidate), successor lookups 324458, 0.1s; win 48975 loss 1300 draw 0, longest win 7 loss 8
+  pair {2,3}: candidates 294452, passes 8 (last pass 8), evaluations 616081 (2.09 per candidate), successor lookups 40566956, 5.5s; win 201238 loss 93214 draw 0, longest win 9 loss 8
+  pair {2,2}: candidates 431917, passes 10 (last pass 11), evaluations 1275381 (2.95 per candidate), successor lookups 113307834, 12.4s; win 401639 loss 30278 draw 0, longest win 11 loss 10
+  pair {1,3}: candidates 294452, passes 7 (last pass 7), evaluations 571427 (1.94 per candidate), successor lookups 37301788, 3.8s; win 150688 loss 143764 draw 0, longest win 7 loss 8
+  pair {1,2}: candidates 863834, passes 9 (last pass 10), evaluations 3067081 (3.55 per candidate), successor lookups 274092862, 29.2s; win 682615 loss 181219 draw 0, longest win 11 loss 12
+  pair {0,3}: candidates 100550, passes 7 (last pass 7), evaluations 126757 (1.26 per candidate), successor lookups 6317655, 0.6s; win 50275 loss 50275 draw 0, longest win 5 loss 6
+  pair {1,1}: candidates 431917, passes 9 (last pass 12), evaluations 1174750 (2.72 per candidate), successor lookups 104051215, 12.6s; win 408990 loss 22927 draw 0, longest win 11 loss 12
+  pair {0,2}: candidates 294452, passes 9 (last pass 9), evaluations 1011933 (3.44 per candidate), successor lookups 87490761, 12.6s; win 168384 loss 126068 draw 0, longest win 9 loss 10
+  pair {0,1}: candidates 294452, passes 11 (last pass 12), evaluations 1381089 (4.69 per candidate), successor lookups 119309799, 21.5s; win 248494 loss 45958 draw 0, longest win 13 loss 12
+  pair {0,0}: candidates 50275, passes 14 (last pass 15), evaluations 253050 (5.03 per candidate), successor lookups 20972652, 3.2s; win 47995 loss 2280 draw 0, longest win 15 loss 14
+solve: 9534634 evaluations, 803735980 successor lookups, 101.4s with 2 threads
+all candidates: win 2409293 loss 697283 draw 0
+all candidates DTM win: 1:371616 3:749232 5:826288 7:404112 9:55257 11:2685 13:102 15:1
+all candidates DTM loss: 2:210614 4:163987 6:226452 8:81763 10:13954 12:478 14:35
+check: 3106576 positions, 243387454 successor lookups, bad=0, 41.4s
+final stage (layer (3,3), every position):
+N=6 P=3 positions=50275 edges=93800 win=48975 loss=1300 draw=0 result=FIRST plies=5 firstmoves=6(w2/l4/d0)
+DTM win: 1:47289 3:1037 5:613 7:36
+DTM loss: 2:546 4:698 6:50 8:6
+reachable from the empty board (35.3s):
+N=6 P=3 positions=2723461 edges=161221371 win=2097882 loss=625579 draw=0 result=FIRST plies=11 firstmoves=6(w2/l4/d0)
+DTM win: 1:342233 3:644941 5:732283 7:332620 9:43694 11:2067 13:44
+DTM loss: 2:187072 4:147946 6:208164 8:70857 10:11150 12:372 14:18
+distinct successors: 161221371 of positions without a win in one (edges above), 1012646 of positions with one, 162234017 in all

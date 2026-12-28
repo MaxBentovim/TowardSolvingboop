@@ -1,0 +1,19 @@
+# boop playbook
+# board: 3x3
+# pieces: 4
+# rules: either
+# player: first
+# claim: never loses
+# x and X are this player's kittens and cats, o and O the opponent's; rows from the top
+# a move is PIECE:SQUARE, then -SQUARES for the pieces it removes; a1 is the bottom left square
+# columns are plies left at most (0: no limit), board, cats of x, cats of o, move of x
+0 .../.../... 0 0 x:a3
+0 .../.../.o. 0 0 x:a2
+0 .../o.x/... 0 0 x:b3
+0 .../..x/o.. 0 0 x:b1
+0 .../.o./... 0 0 x:a3
+0 .../..o/o.. 0 0 x:b1
+0 ..o/.../x.o 0 0 x:b2
+0 .../.../o.x 0 0 x:b2
+0 .../..o/x.. 0 0 x:b2
+0 ..o/.../x.. 0 0 x:b2

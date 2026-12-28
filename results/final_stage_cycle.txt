@@ -1,0 +1,12 @@
+ply 1: A to move, immediate win available: no
+  cat on b6 -> 0008804980880e009008006040800808
+ply 2: B to move, immediate win available: no
+  cat on a5 -> 0008804980884c040800848009008004
+ply 3: A to move, immediate win available: no
+  cat on b6 -> 0008804980880e009008006040800808
+ply 4: B to move, immediate win available: no
+  cat on a5 -> 0008804980884c040800848009008004
+after ply 4: A to move, can win at once: no; position equals the first exactly: yes
+the two positions of the cycle, searched to eight plies:
+0008804980884c040800848009008004 WIN 5 4 242 0.00
+0008804980880e009008006040800808 LOSS 8 7 3415 0.02

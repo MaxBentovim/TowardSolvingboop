@@ -1,0 +1,17 @@
+Machine for all runs except the layered solver's solution of boop(5,4) and its checks:
+model name	: Intel(R) Xeon(R) Processor @ 2.30GHz
+cores: 2
+Mem:           7.8Gi       1.9Gi       5.7Gi        16Mi       467Mi       6.0Gi
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.13.18
+
+Machine for the layered solver (results/retro_*.txt except retro_resume_5x5_3.txt, which, like the replication of boop(5,4), ran on the machine above):
+Linux virtual machine on an Apple-silicon Mac, aarch64, Ubuntu 22.04, kernel 6.8.0-149-generic
+cores: 4
+Mem:           3967 MB total
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Python 3.10.12
+
+The outputs in results/rules ran on the first machine, except retro_5x5_4pieces_rulebook.txt and the games of seats.txt with seeds 201 to 302, which ran on the second. The certificates were written on the first and again on the second: identical.
+
+Version 1.6 reran some outputs on another two-core server, Intel(R) Xeon(R) Processor @ 2.10GHz, 15 GB of memory, GCC 13.3.0, Python 3.13.18: retro_small.txt, retro_resume_5x5_3.txt, retro_5x5_4pieces_recheck.txt, retro_5x5_4pieces_sha256.txt, retro_5x5_4pieces_pv.txt, game_records_depth3.txt and, in results/rules, bots.txt, frequency.txt, figure4.txt, seats_omitted.txt and proofs_5x5_4pieces.txt. The tables that it checked again are those of the virtual machine's runs. The benchmark's deeper searches with the choice ran partly there and partly on the virtual machine; those that ran on both gave the same node counts.

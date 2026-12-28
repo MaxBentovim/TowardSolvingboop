@@ -1,0 +1,34 @@
+depth  1 (first win?): no  nodes 1  0.0s
+    defender refutation cutoffs: 0, first move 0.0%, mean moves tried 0.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  2 (second win?): no  nodes 2  0.0s
+    defender refutation cutoffs: 1, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  3 (first win?): no  nodes 43  0.0s
+    defender refutation cutoffs: 6, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  4 (second win?): no  nodes 69  0.0s
+    defender refutation cutoffs: 33, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  5 (first win?): no  nodes 419  0.0s
+    defender refutation cutoffs: 178, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  6 (second win?): no  nodes 1934  0.0s
+    defender refutation cutoffs: 905, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  7 (first win?): no  nodes 9003  0.1s
+    defender refutation cutoffs: 4219, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  8 (second win?): no  nodes 60080  0.5s
+    defender refutation cutoffs: 28493, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth  9 (first win?): no  nodes 241211  2.0s
+    defender refutation cutoffs: 111989, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth 10 (second win?): no  nodes 1404385  11.2s
+    defender refutation cutoffs: 630726, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+depth 11 (first win?): no  nodes 7146923  57.8s
+    defender refutation cutoffs: 3213307, first move 100.0%, mean moves tried 1.00
+    attacker win cutoffs: 0, first move 0.0%, mean moves tried 0.00
+total nodes 8864070, 72s

@@ -1,0 +1,49 @@
+empty board: WIN 47 for the first player; rules: the line first (bga)
+x is the player to move, o the other; the numbers after a board are their cats; a move is written as in certificates/
+ply 1: ...../...../...../...../..... 0 0, first to move, plays x:c3 -> LOSS 46 for the next player
+ply 2: ...../...../..o../...../..... 0 0, second to move, plays x:b4 -> WIN 45 for the next player
+ply 3: ...../.o.../...../...x./..... 0 0, first to move, plays x:c4 -> LOSS 44 for the next player
+ply 4: ...../x.o../...../...o./..... 0 0, second to move, plays x:c3 -> WIN 43 for the next player
+ply 5: ..x../o..../..o../...../....x 0 0, first to move, plays x:b3 -> LOSS 42 for the next player
+ply 6: ..o../...../.o.x./...../....o 0 0, second to move, plays x:d2 -> WIN 41 for the next player
+ply 7: ..x../...o./.x.../...o./..... 0 0, first to move, plays x:b2 -> LOSS 40 for the next player
+ply 8: ..o../.o.x./...../.o.x./..... 0 0, second to move, plays x:c4 -> WIN 39 for the next player
+ply 9: ...../x.o.o/...../.x.o./..... 0 0, first to move, plays x:d3 -> LOSS 38 for the next player
+ply 10: .x.../o..../...o./.o.../...x. 0 0, second to move, plays x:b3 -> WIN 37 for the next player
+ply 11: .o.../...../.o.x./...../.x.o. 0 0, first to move, plays x:b4 -> LOSS 36 for the next player
+ply 12: ...../.o.../...o./.x.../.o.x. 0 0, second to move, plays x:c3 -> WIN 35 for the next player
+ply 13: x..../...../..o.x/...../ox.o. 0 0, first to move, plays x:e2-e4 (a kitten graduates) -> LOSS 34 for the next player
+ply 14: o..../...../..x../....o/xo... 0 1, second to move, plays x:b4 -> WIN 33 for the next player
+ply 15: ...../.o.../...../...ox/ox... 1 0, first to move, plays x:b2 -> LOSS 32 for the next player
+ply 16: ...../.x.../...../.o.xo/..... 0 1, second to move, plays x:e1 -> WIN 31 for the next player
+ply 17: ...../.o.../..o.x/.x.../....o 1 0, first to move, plays X:c4 -> LOSS 30 for the next player
+ply 18: ...../x.O../....o/.ox../....x 0 1, second to move, plays x:d4-a4 (a kitten graduates) -> WIN 29 for the next player
+ply 19: ...../..Xo./...../.xo../....o 1 1, first to move, plays x:d2 -> LOSS 28 for the next player
+ply 20: ...../..Ox./...../.oxo./..... 1 1, second to move, plays X:c1 -> WIN 27 for the next player
+ply 21: ...../..Xo./x.o.x/...../..O.. 1 1, first to move, plays x:c2-a3 (a kitten graduates) -> LOSS 26 for the next player
+ply 22: ...../..Ox./..x.o/..o../..X.. 1 2, second to move, plays x:d2-b4 (a kitten graduates) -> WIN 25 for the next player
+ply 23: ...../..Xo./...../.x.o./..O.. 2 2, first to move, plays x:c3 -> LOSS 24 for the next player
+ply 24: ....x/..O../..o../...../o.X.x 2 2, second to move, plays X:a2-e1 (a kitten graduates) -> WIN 23 for the next player
+ply 25: ....o/..X../..x../O..../..O.. 2 3, first to move, plays X:b2 -> LOSS 22 for the next player
+ply 26: ....x/..Oo./...../.O.../..... 3 2, second to move, plays X:b3 -> WIN 21 for the next player
+ply 27: ...Xo/...x./.O.../...../.X... 2 3, first to move, plays x:e4-e4 (a kitten graduates) -> LOSS 20 for the next player
+ply 28: ...O./..o../.X.../...../.O... 3 3, second to move, plays X:d4 -> WIN 19 for the next player
+ply 29: ...../.x.O./.O.../...../.X... 3 3, first to move, plays X:d3 -> LOSS 18 for the next player
+ply 30: ...X./.o.../.X.O./...../.O... 3 3, second to move, plays X:c2 -> WIN 17 for the next player
+ply 31: ...O./Ox..X/...../..O../..... 3 3, first to move, plays X:a5 -> LOSS 16 for the next player
+ply 32: O..X./....O/X.o../..X../..... 3 3, second to move, plays x:c4-a3 (a cat returns) -> WIN 15 for the next player
+ply 33: X..O./..o.X/..x../..O../..... 3 3, first to move, plays X:d4 -> LOSS 14 for the next player
+ply 34: O..../.x.O./...../.oX../..... 3 3, second to move, plays X:b5 -> WIN 13 for the next player
+ply 35: .O.../...X./.o.../.xO../..... 3 3, first to move, plays X:b4 -> LOSS 12 for the next player
+ply 36: ...../.O.O./.x.../.oX../..... 3 3, second to move, plays X:c5 -> WIN 11 for the next player
+ply 37: ..O../...../Xo..X/.xO../..... 3 3, first to move, plays X:c4-b2 (a kitten graduates) -> LOSS 10 for the next player
+ply 38: ...../..O../O...O/x.X../..... 3 4, second to move, plays X:d3 -> WIN 9 for the next player
+ply 39: .X.../...../X..O./o..../.O... 4 3, first to move, plays X:b2 -> LOSS 8 for the next player
+ply 40: .O.../...../...X./.O.../..... 3 4, second to move, plays X:d5 -> WIN 7 for the next player
+ply 41: .X.O./...../...O./.X.../..... 4 3, first to move, plays X:a5 -> LOSS 6 for the next player
+ply 42: O.OX./...../...X./.O.../..... 3 4, second to move, plays X:b4 -> WIN 5 for the next player
+ply 43: ...O./.O.../...O./.X.../..... 4 3, first to move, plays X:d2 -> LOSS 4 for the next player
+ply 44: ...X./.X.X./...../.O.O./..... 3 4, second to move, plays x:a5-a5 (a kitten graduates) -> WIN 3 for the next player
+ply 45: ...O./.O.O./...../.X.X./..... 4 4, first to move, plays X:c4 -> LOSS 2 for the next player
+ply 46: ...../X.O.X/...../.O.O./..... 4 4, second to move, plays X:a5 -> WIN 1 for the next player
+ply 47: O..../..X.O/O..../.X.X./..... 4 4, first to move, plays X:b5 and wins

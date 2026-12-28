@@ -1,0 +1,14 @@
+N=6 P=4 depth  1 (first win?): no  nodes 1 (+1)  0.0s
+N=6 P=4 depth  2 (second win?): no  nodes 3 (+2)  0.0s
+N=6 P=4 depth  3 (first win?): no  nodes 16 (+13)  0.0s
+N=6 P=4 depth  4 (second win?): no  nodes 56 (+40)  0.0s
+N=6 P=4 depth  5 (first win?): no  nodes 298 (+242)  0.0s
+N=6 P=4 depth  6 (second win?): no  nodes 1278 (+980)  0.0s
+N=6 P=4 depth  7 (first win?): no  nodes 4764 (+3486)  0.1s
+N=6 P=4 depth  8 (second win?): no  nodes 19797 (+15033)  0.3s
+N=6 P=4 depth  9 (first win?): no  nodes 119715 (+99918)  1.4s
+N=6 P=4 depth 10 (second win?): no  nodes 362280 (+242565)  4.3s
+N=6 P=4 depth 11 (first win?): no  nodes 2010806 (+1648526)  20.7s
+N=6 P=4 depth 12 (second win?): no  nodes 4622801 (+2611995)  50.4s
+N=6 P=4 depth 13 (first win?): no  nodes 19582828 (+14960027)  182.3s
+N=6 P=4 depth 14 (second win?): no  nodes 40797377 (+21214549)  366.1s
