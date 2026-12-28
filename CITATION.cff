@@ -23,6 +23,7 @@ abstract: >-
 authors:
   - name: "Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim"
 version: 1.6.0
+doi: 10.5281/zenodo.25729874
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/MaxBentovim/TowardSolvingBoop"
@@ -40,4 +41,5 @@ preferred-citation:
   authors:
     - name: "Claude Opus 5.5 and Claude Opus 5.6, as prompted by Max Bentovim"
   year: 2026
+  doi: 10.5281/zenodo.25729874
   url: "https://github.com/MaxBentovim/TowardSolvingBoop"
